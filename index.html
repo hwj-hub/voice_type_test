@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b4430d">
+<title>목소리 유형 테스트 무료 · 내 목소리는 어떤 유형? 마이크로 목소리 높이(Hz)까지</title>
+<meta name="description" content="주문 전화, 터진 웃음, 길 건너 인사 같은 15장면에 답하면 내 목소리를 라디오 방송 여덟 유형으로 알려 주는 무료 목소리 유형 테스트입니다. 마이크로 실제 목소리 높이(Hz)와 말 빠르기를 재고, 목소리 테스트 대본 8개도 읽어 볼 수 있어요. 회원가입 없이 소리는 저장하지 않습니다.">
+<meta property="og:title" content="목소리 유형 테스트 — 내 목소리는 몇 시 방송일까?">
+<meta property="og:description" content="15문항, 2분. 라디오 방송 여덟 유형과 실제 목소리 높이·말 빠르기까지.">
+<meta property="og:type" content="website">
+<!-- 링크 미리보기 그림: 스크래퍼는 절대 주소만 읽으므로 배포 주소로 적는다. 그림은 make_thumbnail.py 가 만든 og-image.png(1200×630) -->
+<meta property="og:image" content="https://hwj-hub.github.io/voice_type_test/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="목소리 유형 테스트 — 웃는 라디오와 여덟 가지 목소리 유형">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%93%BB%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light dark;
+  --bg:#fff5e8; --card:#ffffff; --card2:#fffaf3; --fg:#3a2418; --muted:#6d5c4d; --line:#ecdcc8;
+  --accent:#b4430d; --accent2:#8a3b78; --afg:#fff;
+  --tp0:#16a34a; --tp1:#0d9488; --tp2:#ca8a04; --tp3:#ea580c; --tp4:#e11d48; --tp5:#9d174d;
+  --lv0:#16a34a; --lv1:#ca8a04; --lv2:#ea580c; --lv3:#dc2626;
+  --ok:#0f766e; --okbg:#e6f3f1; --warn:#b45309; --warnbg:#fef4e6; --danger:#c81e1e; --dangerbg:#fdecec;
+  --info:#475569; --infobg:#eef1f6;
+  --shadow:0 1px 2px rgba(36,24,16,.05),0 8px 24px -14px rgba(36,24,16,.32);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+ :root{
+  --bg:#17110c; --card:#241b14; --card2:#1d1610; --fg:#f8ecdf; --muted:#cbb7a3; --line:#4a3a2b;
+  --accent:#ffb272; --accent2:#f0a8d0; --afg:#3b1a05;
+  --tp0:#4ade80; --tp1:#2dd4bf; --tp2:#facc15; --tp3:#fb923c; --tp4:#fb7185; --tp5:#f472b6;
+  --lv0:#4ade80; --lv1:#facc15; --lv2:#fb923c; --lv3:#f87171;
+  --ok:#34d399; --okbg:#0f2a22; --warn:#fbbf24; --warnbg:#2a2110; --danger:#f87171; --dangerbg:#2c1414;
+  --info:#c3ccd8; --infobg:#1f242e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.8);
+ }
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(70px + env(safe-area-inset-bottom))}
+.hide{display:none !important}
+.nw{white-space:nowrap}
+
+/* ══ 광고 슬롯 ══ 자리만 비워 두고 화면 폭에 맞는 크기를 AD 가 채운다.
+   크기를 미리 잡아 두어 광고가 늦게 떠도 화면이 밀리지 않는다(애드핏: 광고 공간은 고정되어야 함) */
+.ad-slot{display:flex;align-items:center;justify-content:center;margin:10px auto;max-width:100%}
+.ad-top{width:320px;height:50px;max-width:100%}
+.ad-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);
+  border-radius:8px;background:var(--card2);color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:600}
+/* ── 인앱 브라우저 안내 띠 ── 앱 안 WebView 는 파일을 내려받지 못한다 */
+.iabar{display:none;align-items:center;gap:10px;margin:10px 0 0;padding:11px 12px;border-radius:12px;
+  background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);line-height:1.5}
+body.inapp .iabar{display:flex}
+.iabar .ia-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--fg)}
+.iabar .ia-t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.iabar .ia-go{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:#fff;border:0;border-radius:999px;
+  padding:9px 14px;min-height:38px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.iabar .ia-go{color:var(--afg)}}
+/* 닫기는 휴대폰에서 누르기 쉽게 36px(터치 대상 최소) */
+.iabar .ia-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:inherit;font-size:12px;line-height:1;cursor:pointer}
+/* ── 앱 안에서 열었을 때 막는 창 ── 토스트(z-index 99)보다는 아래에 둔다 */
+.iamodal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(8,14,20,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+body.ia-lock{overflow:hidden}
+body.ia-lock .iamodal{display:flex}
+body.ia-lock .wrap{pointer-events:none}
+.iasheet{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:22px 18px 16px;text-align:center}
+.iasheet .iaic{font-size:34px;line-height:1;margin-bottom:10px}
+.iasheet h2{font-size:17.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px;line-height:1.45}
+.iap{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.iap b{color:var(--fg);font-weight:800}
+.iasteps{text-align:left;margin:0 0 16px;padding:12px 14px 12px 32px;border-radius:12px;background:var(--card2);
+  font-size:13px;font-weight:600;color:var(--muted);line-height:1.7}
+.iasteps li+li{margin-top:5px}
+.iasteps b{color:var(--fg);font-weight:800}
+.iabtn{display:block;width:100%;font:inherit;font-size:15px;font-weight:800;color:#fff;border:0;border-radius:12px;
+  padding:14px;min-height:52px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.iabtn{color:var(--afg)}}
+.iafine{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+.iafine button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;padding:6px 8px;
+  text-decoration:underline;cursor:pointer;min-height:36px}
+.dwarn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);font-size:12.5px;font-weight:700;line-height:1.6}
+/* 문장 속 단추라 줄 높이는 그대로 두고(음수 여백) 누르는 면만 넓힌다 */
+.dwarn button{font:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:none;border:0;padding:9px 2px;margin:-9px 0;
+  text-decoration:underline;cursor:pointer}
+.ad-lab{display:block;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);opacity:.7;margin:12px 0 -4px}
+body.no-ad .ad-slot,.ad-none{display:none !important}
+/* PC 옆 칸 맨 위 320×50 (좁은 화면에서는 숨긴다) */
+@media (max-width:979px){#ad-side{display:none}}
+@media (min-width:980px){#ad-side{margin:14px auto 0}}
+
+/* ── 하단 오버형 ── 콘텐츠를 가리지 않도록 본문 아래 여백을 같이 늘린다(애드핏: 콘텐츠를 덮는 배치 금지).
+   문항에 답하는 중·결과 카드를 보는 중에는 띄우지 않는다 — 핵심 행동 중 광고 노출 금지 조항 */
+#anchor{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;justify-content:center;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));transform:translateY(120%);
+  /* 내려가 있어도 「광고」 라벨(top:-11px)과 닫기(top:-38px)는 바 위쪽에 붙어 있어 화면에 걸쳐 보인다 → 통째로 감춘다.
+     미끄러져 내려간 뒤(.22s) 감추고, 올라올 때는 바로 보이게 한다.
+     ins 는 바가 올라온 뒤에 preload 로 만들므로 애드핏 보임 검사와는 무관하다 */
+  visibility:hidden;pointer-events:none;transition:transform .22s,visibility 0s linear .22s}
+#anchor.on{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s,visibility 0s}
+#anchor .ad-slot{margin:0}
+#anchor .amk{position:absolute;left:10px;top:-11px;font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:15px}
+/* 닫기는 광고 영역 밖에 둔다 — 광고 안에 닫기 버튼을 넣는 것은 금지(오클릭 방지) */
+#anchor .axl{position:absolute;right:6px;top:-38px;width:36px;height:36px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;line-height:1;box-shadow:var(--shadow)}
+#anchor .axl::before{content:'';position:absolute;inset:-6px}
+body.anch .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+body.anch #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (min-width:980px){#anchor{display:none}}
+
+/* ── 저장 완료 카드 ── 화면을 덮지 않고 본문 흐름 안에 펼친다(애드핏: 콘텐츠를 덮거나 가리는 영역에 광고 배치 금지) */
+#doneCard{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+#doneCard .ad-lab{margin-top:16px}
+.dmsg{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.6}
+.dsteps{margin:0;padding:0 0 0 20px;font-size:13px;font-weight:600;line-height:1.75;color:var(--muted)}
+.dsteps b{color:var(--fg);font-weight:800}
+
+
+/* ══════════ 머리 ══════════ */
+header{text-align:center;padding:16px 0 2px}
+.logo{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em}
+.logo .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+.tag{margin:6px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tag b{color:var(--fg)}
+
+/* ══════════ 틀 ══════════ */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:6px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+  .side{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 16px;margin:0 0 14px}
+@media (min-width:600px){.card{padding:22px 22px}}
+.card h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.card h3{font-size:15px;font-weight:800;margin:18px 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+
+/* ══════════ 단추 ══════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14.5px;font-weight:800;
+  min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.btn.pri{border:0;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.btn.pri{color:var(--afg)}}
+.btn.big1{width:100%;min-height:54px;font-size:16.5px}
+.btn:focus-visible,.opt:focus-visible,.mini:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.mini{font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;min-height:36px;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions .btn{flex:1 1 150px}
+
+/* ══════════ 시작 카드 ══════════ */
+.lead{margin:0 0 14px;font-size:14px;font-weight:600;line-height:1.7;color:var(--muted)}
+.lead b{color:var(--fg)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:12.5px;font-weight:700;color:var(--muted)}
+.facts li::before{content:'✓ ';color:var(--ok)}
+.last{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:var(--infobg);font-size:13px;font-weight:700;line-height:1.6}
+.last button{font:inherit;font-size:13px;font-weight:800;color:var(--accent);background:none;border:0;padding:8px 2px;margin:-8px 0;text-decoration:underline;cursor:pointer}
+
+/* ══════════ 문항 카드 ══════════ */
+.qtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.qbar{flex:1 1 auto;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.qnum{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.qarea{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;margin:0 0 8px;
+  background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.qhint{margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.qtext{margin:0 0 16px;min-height:3.2em;font-size:19px;font-weight:800;line-height:1.55;letter-spacing:-.02em}
+@media (min-width:600px){.qtext{font-size:20.5px}}
+.qrow{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.qrow .qtext{margin:0;flex:1;min-width:0;display:flex;align-items:center}
+.qill{position:relative;flex:0 0 auto;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;
+  font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;animation:qpop .35s ease-out}
+.qill .m{font-size:42px;line-height:1}
+.qill .b{position:absolute;right:-6px;bottom:-6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font-size:18px;line-height:1;background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+@keyframes qpop{from{transform:scale(.82);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qill{animation:none}}
+@media (max-width:380px){.qill{width:64px;height:64px;border-radius:18px}.qill .m{font-size:36px}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:800;
+  min-height:52px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer}
+.opt .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.opt .em{flex:0 0 auto;font-size:24px;line-height:1;width:28px;text-align:center;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.opt .pips{margin-left:auto;display:flex;gap:3px;flex:0 0 auto}
+.opt .pips i{width:7px;height:16px;border-radius:3px;background:var(--line)}
+.opt .k{margin-left:8px;font-size:11px;font-weight:700;color:var(--muted);opacity:.75}
+@media (hover:none){.opt .k{display:none}}
+.opt:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.opt.on .dot{border-color:var(--accent);background:var(--accent)}
+.opt.on .dot::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+
+/* ══════════ 결과 카드 ══════════ */
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.lvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:14px 0 4px}
+.lvl .badge{font-size:14px;font-weight:900;padding:5px 12px;border-radius:99px;color:#fff;background:var(--lvc,var(--lv0))}
+@media (prefers-color-scheme:dark){.lvl .badge{color:#1a1208}}
+.lvl .sc{font-size:15px;font-weight:800}
+.lvl .sc b{font-size:22px;font-variant-numeric:tabular-nums}
+.lsum{margin:6px 0 0;font-size:14.5px;font-weight:600;line-height:1.7}
+.type{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding:14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.type{align-items:center}
+.type .te{flex:0 0 auto;width:96px;height:96px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#fff7ed,#fee2e2);display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.type .te{background:radial-gradient(circle at 50% 40%,#4a1d14,#2c100c)}}
+.type .te svg{width:88px;height:88px;display:block}
+.type .te svg{animation:tbob 2.6s ease-in-out infinite}
+@keyframes tbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.type .te svg{animation:none}}
+.type h3{margin:0 0 4px;font-size:17px}
+.type p{margin:0;font-size:13.5px;font-weight:600;line-height:1.7;color:var(--muted)}
+.bars{display:grid;gap:12px;margin:6px 0 0}
+.bar .bt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;font-weight:800}
+.bar .bt span{font-size:12px;font-weight:700;color:var(--muted)}
+.bar .bt b{font-variant-numeric:tabular-nums}
+.bar .tr{position:relative;height:12px;border-radius:99px;background:var(--line);margin-top:5px;overflow:hidden}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--bc,var(--lv0));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar .tr::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--card);opacity:.9}
+.bnote{margin:8px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+.tips{margin:6px 0 0;padding:0;list-style:none;counter-reset:t}
+.tips li{position:relative;padding:10px 0 10px 34px;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600;line-height:1.65}
+.tips li:last-child{border-bottom:0}
+.tips li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.tips li::before{color:var(--afg)}}
+.tips a{color:var(--accent);font-weight:800}
+.help{margin:16px 0 0;padding:13px 14px;border-radius:14px;background:var(--dangerbg);border:1px solid color-mix(in srgb,var(--danger) 30%,transparent);
+  font-size:13.5px;font-weight:600;line-height:1.7}
+.help.soft{background:var(--warnbg);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.help b{font-weight:900}
+.help ul{margin:6px 0 0;padding:0 0 0 18px}
+.help a{color:inherit;font-weight:900}
+.cmp{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:var(--infobg);font-size:13.5px;font-weight:700;line-height:1.6}
+.cmp .up{color:var(--danger)} .cmp .dn{color:var(--ok)}
+.disc{margin:14px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.65}
+
+/* 강점·조심할 점 */
+.two{display:grid;gap:4px 16px}
+@media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
+ul.chk{margin:6px 0 0;padding:0;list-style:none}
+ul.chk li{position:relative;padding:7px 0 7px 26px;font-size:14px;font-weight:600;line-height:1.6;border-bottom:1px dashed var(--line)}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:'✓';position:absolute;left:4px;top:7px;font-weight:900;color:var(--ok)}
+ul.chk.warn li::before{content:'!';left:8px;color:var(--warn)}
+.hist .he{flex:0 0 auto;font-size:16px;line-height:1;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+
+/* 친구가 보낸 결과 */
+#friendCard{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.fhi{margin:0 0 4px;font-size:13px;font-weight:800;color:var(--accent)}
+
+/* ══════════ 옆 칸 ══════════ */
+.hist{margin:0;padding:0;list-style:none}
+.hist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;font-weight:700}
+.hist li:last-child{border-bottom:0}
+.hist .hd{flex:0 0 auto;width:76px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hist .hb{flex:1 1 auto;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.hist .hb i{display:block;height:100%;border-radius:99px}
+.hist .hs{flex:0 0 auto;width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.how dl{margin:0;font-size:13px;line-height:1.6}
+.how dt{font-weight:800;margin-top:8px}
+.how dt:first-child{margin-top:0}
+.how dd{margin:2px 0 0;color:var(--muted);font-weight:600}
+.lvls{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;font-weight:700}
+.lvls li{display:flex;align-items:center;gap:8px;padding:4px 0}
+.lvls i{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+
+/* ══════════ 안내 글 ══════════ */
+#info .card p,#info .card li{font-size:14.5px;line-height:1.8}
+#info .card p{margin:0 0 10px}
+#info ul,#info ol{padding-left:20px;margin:0 0 10px}
+.tbl{overflow-x:auto;margin:0 0 12px}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
+.tbl th{background:var(--card2);font-weight:800;white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-size:15px;font-weight:800;padding:10px 0;min-height:44px;line-height:1.5}
+.faq details p{margin:0 0 10px;font-size:14px;line-height:1.8;color:var(--muted);font-weight:600}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card2);color:var(--fg);font-size:13.5px;font-weight:700;text-decoration:none}
+.rel a:hover{border-color:var(--accent)}
+footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:6px 0 18px;line-height:1.7}
+
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:99;max-width:min(92vw,460px);
+  padding:11px 16px;border-radius:12px;background:#1f1b17;color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.bar .tr i,.qbar i,.mdot{transition:none}}
+@media print{.ad-slot,#anchor,.iabar,header .tag,.actions,.side,#info,footer{display:none !important}}
+
+/* 친구와 견주기 */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 10px;margin:12px 0 0;padding:14px;border-radius:14px;
+  background:color-mix(in srgb,var(--accent) 7%,var(--card));border:1.5px dashed color-mix(in srgb,var(--accent) 40%,transparent)}
+.vs .vp{text-align:center;min-width:0}
+.vs .vp small{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.vs .vp b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.vs .vp.me b{color:var(--accent)}
+.vs .vp span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.vs .vx{font-size:14px;font-weight:900;color:var(--accent2)}
+.vs .vl{grid-column:1 / -1;margin:4px 0 0;text-align:center;font-size:14.5px;font-weight:700}
+.bar .tb{font-style:normal;font-size:11px;font-weight:900;color:#fff;background:var(--accent);padding:2px 7px;border-radius:99px;margin-left:4px;vertical-align:1px}
+@media (prefers-color-scheme:dark){.bar .tb{color:var(--afg)}}
+
+/* ══════════ 목소리 유형 테스트 전용 ══════════ */
+:root{--emo:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.art{position:relative;border-radius:18px;overflow:hidden;margin:0 auto 14px;aspect-ratio:320/200;max-width:480px}
+.art svg{width:100%;height:100%;display:block}
+.wx{position:absolute;left:10px;top:10px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.9);color:#3a1f30;font-size:13px;font-weight:800}
+.logo .ico{background:linear-gradient(135deg,#ffe3f1,#e6dbff)}
+.help a{white-space:nowrap}
+.qill .b{font-family:var(--emo)}
+.qarea{color:var(--accent)}
+.qhint b{color:var(--fg)}
+.opt .ot{flex:1;min-width:0;line-height:1.45}
+.htx{text-align:center}
+.htx small{display:block;font-size:14px;font-weight:800;color:var(--muted)}
+.htx .ln{display:block;font-size:29px;font-weight:900;line-height:1.3;letter-spacing:-.03em}
+.htx .ll{margin:3px 0 0;font-size:15px;font-weight:700;line-height:1.5;text-wrap:balance;color:var(--muted)}
+@media (max-width:420px){.bar .bt{flex-wrap:wrap;gap:0 8px}}
+.ctxn{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--infobg);font-size:14px;font-weight:700;line-height:1.65;color:var(--fg)}
+.sayw{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:12px 14px;border-radius:14px 14px 14px 4px;background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.sayw p{flex:1;min-width:0;margin:0;font-size:15px;font-weight:700;line-height:1.6}
+.sayw .mini{flex:0 0 auto;min-height:40px}
+.trpick{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.trpick button{font:inherit;font-size:13.5px;font-weight:700;min-height:42px;padding:7px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer}
+.trpick button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card))}
+.trpick button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.trpick i{font-style:normal;margin-right:6px;font-family:var(--emo)}
+.trr{padding:10px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin:0 0 6px}
+.trr small{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.trr p{margin:2px 0 0;font-size:15.5px;font-weight:700;line-height:1.55}
+.trr.c{background:color-mix(in srgb,var(--accent) 12%,var(--card));border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.vs .vb{border-radius:12px;overflow:hidden;margin:4px 0}
+.vs .vb svg{display:block;width:100%;height:auto}
+.vs .ve{display:block;font-style:normal;font-size:44px;line-height:1.35;font-family:var(--emo)}
+.vs .vp span{font-size:13px;font-weight:800;color:var(--fg)}
+.vs .vx{font-size:34px;font-family:var(--emo)}
+.vs .vl{margin-top:8px;line-height:1.7;font-weight:600}
+.vs .vl b{font-weight:900;font-size:16px}
+.hist .hd{width:78px}
+.keys{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.keys li{display:flex;gap:10px;align-items:center;padding:8px 11px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.keys i{font-style:normal;font-size:21px;font-family:var(--emo)}
+.keys b{display:block;font-size:13.5px;font-weight:800}
+.keys small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.dogam{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dg{border:1px solid var(--line);border-top:4px solid var(--sc);border-radius:12px;background:var(--card2);overflow:hidden}
+.dg svg{display:block;width:100%;height:auto}
+.dg b{display:block;padding:9px 12px 0;font-size:15px;font-weight:800}
+#info .dg p{margin:0;padding:3px 12px 12px;font-size:13px;line-height:1.65;font-weight:600}
+
+.yab{margin-top:8px;font-size:15px}
+.logo .ico{background:linear-gradient(135deg,#ffe2b8,#ffd0dc)}
+.qill.a-t{background:linear-gradient(145deg,#dbeafe,#c7f0e4)}
+.qill.a-w{background:linear-gradient(145deg,#ffe4d6,#fbcfe8)}
+.qill.a-v{background:linear-gradient(145deg,#fef0b8,#ffd3a8)}
+.vst{animation:vst 3s ease-in-out infinite}
+@keyframes vst{0%,100%{opacity:.9}50%{opacity:.25}}
+.vcl{animation:vcl 7s ease-in-out infinite alternate}
+@keyframes vcl{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+.vwv{transform-box:fill-box;transform-origin:center;animation:vwv 1.2s ease-in-out infinite alternate}
+@keyframes vwv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.vbs{animation:vbob 2.8s ease-in-out infinite alternate}.vbf{animation:vbob .8s ease-in-out infinite alternate}
+@keyframes vbob{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
+@media (prefers-reduced-motion:reduce){.vst,.vcl,.vwv,.vbs,.vbf{animation:none}}
+.ax3{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0}
+.ax3 span{padding:6px 13px;border-radius:99px;background:color-mix(in srgb,var(--accent) 11%,var(--card));font-size:14px;font-weight:700}
+.ax3 b{font-weight:900;font-variant-numeric:tabular-nums}
+.sld{margin:0 0 15px}
+.sld .st{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:800}
+.sld .st i{font-style:normal;margin-right:6px;font-family:var(--emo)}
+.sld .st b{color:var(--accent);font-weight:900;font-variant-numeric:tabular-nums}
+.sb{position:relative;height:12px;border-radius:99px;margin:10px 11px 6px;background:linear-gradient(90deg,#7ea6c9,var(--line) 50%,#eb9a62)}
+.sb::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--muted);opacity:.55}
+.sb i{position:absolute;z-index:1;top:50%;left:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;border:6px solid var(--agc,var(--accent));box-shadow:0 2px 6px rgba(0,0,0,.3);transition:left .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.sb i{transition:none}}
+.se{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+.se .on{color:var(--fg);font-weight:900}
+.jobs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 4px}
+.jobs span{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:13.5px;font-weight:700}
+.script{margin:0 0 10px;padding:16px 18px;border-radius:16px;background:var(--card2);border:1px solid var(--line);font-size:18px;font-weight:700;line-height:1.75}
+.how2{margin:0 0 12px;font-size:14px;font-weight:600;line-height:1.7;color:var(--muted)}
+.how2 b{color:var(--fg)}
+.live{text-align:center}
+.live canvas{display:block;width:100%;height:110px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.live .hz{display:block;margin:10px 0 0;font-size:32px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.live small{font-size:13.5px;font-weight:700;color:var(--muted)}
+.hzs{position:relative;height:96px;margin:16px 4px 14px}
+.hzs .z{position:absolute;z-index:1;height:20px;border-radius:6px;font-style:normal;color:#fff}
+.hzs .z b{display:block;font-size:11px;font-weight:800;line-height:20px;text-align:center;white-space:nowrap}
+.hzs .rng{position:absolute;top:56px;height:12px;border-radius:99px;background:#f0a13a}
+.hzs .me{position:absolute;top:-4px;height:78px;width:4px;margin-left:-2px;border-radius:4px;background:var(--fg);box-shadow:0 0 0 2px var(--card)}
+.hzs small{white-space:nowrap;position:absolute;bottom:0;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.hzs small:last-of-type{transform:translateX(-78%)}
+.mst{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mst>div{padding:13px 10px;border-radius:14px;background:var(--card2);border:1px solid var(--line);text-align:center}
+.mst i{display:block;font-style:normal;font-size:26px;line-height:1.3;font-family:var(--emo)}
+.mst b{display:block;font-size:16.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.mst span{display:block;font-size:13.5px;font-weight:800;color:var(--accent)}
+.mst small{display:block;margin-top:3px;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--muted)}
+.vs .vp b.vn{font-size:15px;line-height:1.4}
+.dg small{display:block;padding:1px 12px 0;font-size:12px;font-weight:700;color:var(--muted)}
+.trr p{line-height:1.7}
+.htx .ln{font-size:clamp(21px,6.7vw,29px)}
+.hzn{margin:-4px 0 14px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--muted)}
+.mst b{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- 인앱 브라우저 안내 띠 — 앱 안에서는 결과 그림 저장이 막힐 수 있다(테스트·링크 복사는 앱 안에서도 된다) -->
+<div class="iabar" id="iabar" role="note">
+  <div class="ia-t"><span id="iaMsg">앱 안에서는 결과 그림 저장이 안 될 수 있어요.</span><small id="iaSub">테스트와 결과 링크 복사는 그대로 돼요.</small></div>
+  <button class="ia-go" id="iaGo" type="button">다른 브라우저로 열기</button>
+  <button class="ia-x" id="iaX" type="button" aria-label="안내 닫기">✕</button>
+</div>
+<!-- 광고 자리 ① 맨 위 · 320×50 (모바일·PC 같은 크기) -->
+<div class="ad-slot ad-top" id="ad-top"></div>
+
+<header>
+  <h1 class="logo"><span class="ico" aria-hidden="true">📻</span>목소리 유형 테스트</h1>
+  <p class="tag"><b>15문항 · 2분</b> · 마이크로 <b>실제 목소리 높이</b>까지</p>
+</header>
+
+<div class="grid">
+<main id="main">
+  <!-- ══════════ 상대가 보낸 결과 (#r=) ══════════ -->
+  <section class="card hide" id="friendCard" aria-live="polite">
+    <p class="fhi">링크로 받은 목소리 유형 결과</p>
+    <div id="fBody"></div>
+    <button class="btn pri big1" id="fGo" type="button" style="margin-top:16px">나도 하고 둘이 나란히 보기</button>
+  </section>
+
+  <!-- ══════════ 시작 ══════════ -->
+  <section class="card" id="startCard">
+    <h2>내 목소리는 몇 시 방송일까?</h2>
+    <div class="art" aria-hidden="true" id="startArt"></div>
+    <p class="lead">주문 전화, 터진 웃음, 길 건너 인사. <b>15장면</b>에 답하면 말의 빠르기·온도·크기를 재서 내 목소리를 <b>라디오 방송 여덟 가지</b> 가운데 하나로 알려 드려요.</p>
+    <button class="btn pri big1" id="startBtn" type="button">내 목소리 유형 보기</button>
+    <button class="btn big1 yab" id="micBtn" type="button">🎙️ 실제 목소리 높이 재 보기</button>
+    <ul class="facts"><li>15문항 · 약 2분</li><li>마이크 없이도 가능</li><li>회원가입 없음</li><li>소리는 저장하지 않음</li></ul>
+    <div class="last hide" id="lastBox"></div>
+  </section>
+
+  <!-- ══════════ 문항 ══════════ -->
+  <section class="card hide" id="qCard" aria-live="polite">
+    <div class="qtop"><div class="qbar" aria-hidden="true"><i id="qBar"></i></div><span class="qnum" id="qNum">1 / 15</span></div>
+    <span class="qarea" id="qArea"></span>
+    <div class="qrow" id="qRow"><div class="qill" id="qIll" aria-hidden="true"></div><p class="qtext" id="qText"></p></div>
+    <p class="qhint">되고 싶은 목소리 말고, <b>평소의 나</b>와 가까운 것을 골라 주세요.</p>
+    <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+    <div class="qnav"><button class="mini" id="qBack" type="button">← 이전 문항</button><button class="mini" id="qQuit" type="button">처음으로</button></div>
+  </section>
+
+  <!-- ══════════ 실제 목소리 재기 (#mic) ══════════ -->
+  <section class="card hide" id="micCard" aria-live="polite">
+    <h2><span>🎙️ 실제 목소리 재기</span><button class="mini" id="micQuit" type="button">처음으로</button></h2>
+    <div id="micRead">
+      <p class="how2" id="micHow"></p>
+      <p class="script" id="micScript"></p>
+    </div>
+    <div id="mic_ready">
+      <button class="btn pri big1" id="micGo" type="button">재기 시작</button>
+      <button class="btn big1 yab" id="micNext" type="button">다른 대본으로 바꾸기</button>
+      <p class="disc">누르면 마이크를 써도 되는지 물어봐요. 소리는 이 화면에서 숫자로만 바꾸고, 녹음하거나 보내지 않아요. 조용한 곳에서 한 뼘쯤 떨어져 읽어 주세요.</p>
+    </div>
+    <div id="mic_live" class="live hide">
+      <canvas id="micWave" width="640" height="150" aria-hidden="true"></canvas>
+      <div class="hzbox"><span class="hz" id="micHz">듣고 있어요</span><small>지금 높이 · <span id="micSec">0.0초</span></small></div>
+      <button class="btn pri big1" id="micDone" type="button" style="margin-top:12px">다 읽었어요</button>
+      <p class="disc">다 읽고 잠시 조용히 있으면 저절로 끝나요.</p>
+    </div>
+    <div id="mic_done" class="hide">
+      <div id="micRes"></div>
+      <div class="actions"><button class="btn pri" id="micToRes" type="button">15문항으로 유형도 보기</button><button class="btn" id="micAgain" type="button">다시 재기</button><button class="btn" id="micCopy" type="button">잰 값 복사</button></div>
+      <p class="disc">높이는 읽는 동안의 가운뎃값이에요. 마이크와 주변 소리, 그날의 목 상태에 따라 달라지고, 높거나 낮다고 좋고 나쁜 것은 아니에요.</p>
+    </div>
+    <div id="mic_fail" class="hide">
+      <div class="help soft" id="micErr"></div>
+      <div class="actions"><button class="btn pri hide" id="micNew" type="button">새 창에서 열기</button><button class="btn" id="micRetry" type="button">다시 해 보기</button></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 결과 ══════════ -->
+  <section class="card hide" id="resCard" aria-live="polite">
+    <div class="rhead"><span>📻 목소리 유형 테스트 결과</span><span id="rDate"></span></div>
+    <div id="rHero"></div>
+    <p class="lsum" id="rDesc"></p>
+    <div class="cmp hide" id="rCmp"></div>
+
+    <h3 id="rPairH" class="hide">두 목소리 나란히 보기</h3>
+    <div id="rPair" class="hide"></div>
+
+    <h3>목소리를 가르는 세 가지</h3>
+    <div id="rBars"></div>
+    <p class="ctxn" id="rNear"></p>
+
+    <h3>이 목소리의 매력</h3>
+    <ul class="chk" id="rGood"></ul>
+    <h3>잘 어울리는 자리</h3>
+    <div class="jobs" id="rJob"></div>
+    <h3>더 잘 들리게 하는 법</h3>
+    <ol class="tips" id="rTips"></ol>
+
+    <h3>내 유형 대본, 소리 내어 읽어 보기</h3>
+    <p class="script" id="rScript"></p>
+    <p class="how2" id="rRead"></p>
+    <div id="rMic"></div>
+    <button class="btn big1 yab" id="goMic" type="button">🎙️ 이 대본으로 실제 목소리 재기</button>
+
+    <div class="actions">
+      <button class="btn pri" id="saveImg" type="button">결과 그림 저장</button>
+      <button class="btn" id="copyLink" type="button">친구용 링크 복사</button>
+      <button class="btn" id="copyText" type="button">결과 글 복사</button>
+    </div>
+    <div class="actions" style="margin-top:8px"><button class="mini" id="retry" type="button">다시 하기</button><button class="mini" id="again" type="button">처음으로</button></div>
+    <p class="disc">재미로 보는 테스트예요. 음성 검사나 진단이 아니며, 결과로 자신이나 다른 사람을 단정하지 말아 주세요.</p>
+  </section>
+
+  <!-- ══════════ 목소리 대본 ══════════ -->
+  <section class="card" id="scCard">
+    <h2>목소리 테스트 대본 8개</h2>
+    <p class="lead" style="margin-bottom:10px">같은 사람도 대본에 따라 목소리가 달라져요. 하나 골라 소리 내어 읽고, 가장 편한 것을 찾아보세요.</p>
+    <div class="trpick" id="scPick"></div>
+    <div id="scOut" aria-live="polite"></div>
+    <div class="actions"><button class="btn pri" id="scMic" type="button">🎙️ 이 대본으로 재기</button><button class="btn" id="scCopy" type="button">대본 복사</button></div>
+  </section>
+
+  <!-- 광고 자리 ③ 완료 카드 · 300×250 — 결과 그림을 저장한 뒤에만 본문에 펼친다(화면을 덮지 않는다) -->
+  <section class="card hide" id="doneCard" aria-live="polite">
+    <h2><span>✅ 저장 완료</span><button class="mini" id="doneX" type="button">닫기</button></h2>
+    <p class="dmsg" id="doneMsg"></p>
+    <ol class="dsteps" id="doneSteps"></ol>
+    <div class="dwarn hide" id="doneInapp">앱 안에서는 그림 저장이 안 될 수 있어요. <button type="button" id="doneGo">다른 브라우저로 열기</button></div>
+    <div id="doneAd"><span class="ad-lab">광고</span><div class="ad-slot" id="ad-done"></div></div>
+  </section>
+</main>
+
+<aside class="side">
+  <!-- 광고 자리 ② PC 옆 칸 맨 위 · 320×50 (휴대폰에서는 숨김) -->
+  <div class="ad-slot" id="ad-side"></div>
+  <section class="card" id="histCard">
+    <h2><span>지난 결과</span><button class="mini hide" id="histClear" type="button">기록 지우기</button></h2>
+    <div id="histBody"></div>
+  </section>
+  <section class="card how">
+    <h2>목소리를 가르는 세 가지</h2>
+    <ul class="keys" id="sideAr"></ul>
+  </section>
+</aside>
+</div>
+
+<div id="info">
+<section class="card" id="guide">
+  <h2>목소리 유형은 어떻게 나눌까?</h2>
+  <p>같은 말도 사람마다 다르게 들려요. 이 테스트는 듣는 사람이 가장 먼저 알아채는 세 가지, <b>빠르기·온도·크기</b>를 다섯 문항씩 물어요. 두 갈래씩 세 번 나뉘어 <b>2 × 2 × 2 = 여덟 가지</b> 유형이 돼요.</p>
+  <ul>
+    <li><b>말의 빠르기</b> — 생각을 고른 뒤 말하면 느긋, 말하면서 생각하면 경쾌 쪽이에요.</li>
+    <li><b>말의 온도</b> — 정확함이 먼저 들리면 또렷, 다정함이 먼저 들리면 포근 쪽이에요.</li>
+    <li><b>소리의 크기</b> — 바로 앞까지만 닿으면 잔잔, 방 끝까지 닿으면 시원 쪽이에요.</li>
+  </ul>
+  <p>보기마다 0점부터 3점까지 있고 한 가지의 만점은 15점이에요. 8점부터 경쾌·포근·시원 쪽으로 봐요. 12점이면 12 ÷ 15 = 80%예요.</p>
+</section>
+
+<section class="card">
+  <h2>목소리 유형 여덟 가지</h2>
+  <div class="dogam" id="dogam"></div>
+</section>
+
+<section class="card">
+  <h2>내 목소리 높이, 몇 Hz면 보통일까?</h2>
+  <p>목소리 높이는 성대가 1초에 떨리는 횟수예요. 120Hz면 1초에 120번 떨린다는 뜻이에요. 말할 때의 높이는 대체로 아래 범위에 많이 모여요.</p>
+  <div class="tbl"><table>
+    <tr><th>누구</th><th>말할 때 높이</th><th>참고</th></tr>
+    <tr><th>성인 남성</th><td>대체로 85~180Hz</td><td>120Hz 안팎이 많아요</td></tr>
+    <tr><th>성인 여성</th><td>대체로 165~255Hz</td><td>210Hz 안팎이 많아요</td></tr>
+    <tr><th>어린이</th><td>대체로 250Hz 이상</td><td>자라면서 낮아져요</td></tr>
+  </table></div>
+  <p>범위를 벗어나도 이상한 것이 아니에요. 두 범위가 겹치는 데서 보듯 높이만으로 성별이나 나이를 알 수는 없어요.</p>
+  <h3>재는 방법</h3>
+  <ul>
+    <li><b>높이</b> — 0.04초마다 음높이를 구해, 읽는 동안의 가운뎃값을 보여 드려요.</li>
+    <li><b>억양</b> — 낮은 쪽 10%와 높은 쪽 10%를 뺀 폭이에요. 넓을수록 노래하듯 말해요.</li>
+    <li><b>빠르기</b> — 대본 글자 수를 읽은 시간으로 나눠요. 이 도구는 1초에 4글자보다 적으면 느긋, 5.6글자부터 빠른 편으로 봐요.</li>
+    <li><b>크기</b> — 마이크마다 달라서 재지 않아요.</li>
+  </ul>
+</section>
+
+<section class="card faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>녹음한 내 목소리는 왜 낯설까요?</summary>
+    <p>평소에는 공기로 전해진 소리와 머리뼈를 타고 온 소리를 함께 들어요. 뼈로 온 소리는 낮은 쪽이 더 잘 전해져서, 녹음에서는 생각보다 높고 얇게 들려요. 다른 사람이 듣는 내 목소리는 녹음 쪽에 가까워요.</p></details>
+  <details><summary>마이크가 없어도 되나요?</summary>
+    <p>네. 유형은 15문항만으로 나와요. 마이크 재기는 하고 싶은 사람만 하는 덤이에요.</p></details>
+  <details><summary>마이크로 재면 유형이 바뀌나요?</summary>
+    <p>아니요. 유형은 문항 답으로만 정해요. 잰 값은 결과에 함께 적고, 문항으로 본 빠르기와 실제로 읽은 빠르기를 견줘 드려요.</p></details>
+  <details><summary>목소리로 나이도 알 수 있나요?</summary>
+    <p>높이 숫자 하나로는 알 수 없어요. 그래서 이 도구는 목소리 나이를 말하지 않아요.</p></details>
+  <details><summary>노래 음역대 테스트와 다른가요?</summary>
+    <p>달라요. 음역대는 낼 수 있는 가장 낮은 음과 높은 음을 찾아요. 여기서는 말할 때의 평소 높이와 말투를 봐요.</p></details>
+  <details><summary>목이 자주 쉬는데 이걸로 알 수 있나요?</summary>
+    <p>이 도구로는 목 상태를 판단할 수 없어요. 쉰 목소리가 2주 넘게 이어지면 이비인후과에서 확인해 보세요.</p></details>
+  <details><summary>내 목소리나 답이 어디로 보내지나요?</summary>
+    <p>아니요. 소리는 이 화면에서 숫자로만 바꾸고 녹음하지 않아요. 결과와 잰 값은 이 브라우저에만 남아요. 친구용 링크에는 세 가지 점수만 담기고, 잰 값과 문항별 답은 들어가지 않아요.</p></details>
+</section>
+
+<section class="card">
+  <h2>같이 보면 좋은 도구</h2>
+  <div class="rel"><a href="https://hwj-hub.github.io/big_five_test/" target="_blank" rel="noopener">성격 5요인 테스트</a><a href="https://hwj-hub.github.io/menhera_test/" target="_blank" rel="noopener">멘헤라 테스트</a><a href="https://hwj-hub.github.io/secure_type_test/" target="_blank" rel="noopener">안정형 테스트</a><a href="https://hwj-hub.github.io/personal_color/" target="_blank" rel="noopener">퍼스널컬러 자가진단</a><a href="https://hwj-hub.github.io/decibel_meter/" target="_blank" rel="noopener">데시벨 측정기</a><a href="https://hwj-hub.github.io/balance_game/" target="_blank" rel="noopener">밸런스 게임</a></div>
+</section>
+</div>
+
+<footer>목소리 유형 테스트 · 무료 · 회원가입 없음 · 소리와 답은 서버로 보내지 않습니다<br>재미로 보는 테스트이며 음성 검사나 진단이 아닙니다.</footer>
+</div>
+
+<!-- 앱 안(네이버·카카오톡 등) 안내 창 -->
+<div class="iamodal" id="iaModal" role="dialog" aria-modal="true" aria-labelledby="iaTitle">
+  <div class="iasheet">
+    <div class="iaic">📱</div>
+    <h2 id="iaTitle">앱 안에서는 그림 저장이 안 될 수 있습니다</h2>
+    <p class="iap" id="iaDesc"></p>
+    <ol class="iasteps" id="iaSteps"></ol>
+    <button class="iabtn" id="iaGo2" type="button">크롬에서 열기</button>
+    <p class="iafine"><button type="button" id="iaStay">그냥 볼게요</button></p>
+  </div>
+</div>
+<!-- 광고 자리 ④ 하단 오버형 · 320×50 — 아래쪽 안내 글을 읽는 구간에서만 올라오고, 문항·결과를 보는 중에는 내려가 있습니다. -->
+<div id="anchor"><span class="amk">광고</span><div class="ad-slot" id="ad-anchor"></div>
+  <button class="axl" id="anchorX" type="button" aria-label="광고 닫기">✕</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════════
+   목소리 유형 테스트 — 라이브러리 없이 순수 JS, 서버 없음
+   15장면 → 세 축 · 여덟 유형 · 마이크 음높이(Hz)·말 빠르기 · 대본 8개 · 결과 그림 PNG
+   결과 링크(#r=축 점수 3글자) · 지난 결과(localStorage)
+   ════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+let toastT = 0;
+function toast(msg, ms) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function copyText(text, okMsg) {
+  const done = () => toast(okMsg || '복사했어요.');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(text, done);
+}
+const canvasBlob = (cv, type, q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob')), type || 'image/png', q));
+function download(blob, name) {
+  if (IA.on) { downloadInApp(blob, name); return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('voice_type_test.' + k) || 'null'); localStorage.setItem('voice_type_test.' + k, JSON.stringify(v)); } catch (e) { return null; } }
+
+const baseUrl = () => location.href.split('#')[0].split('?')[0];
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+/* ════════════════════════════════════════════════════════════
+   문항·유형·대본 데이터
+   목소리 유형 테스트 — 15문항, 세 축 × 5문항
+      · 말의 빠르기(t) 0 느긋 ~ 3 경쾌
+      · 말의 온도(w)   0 또렷 ~ 3 포근
+      · 소리의 크기(v) 0 잔잔 ~ 3 시원
+      · 축마다 0~15점이라 한가운데(7.5)가 없다 → 비기는 일이 없다
+   문항과 해설은 이 도구를 위해 새로 쓴 것이다. 재미용이며 음성 검사가 아니다.
+   ════════════════════════════════════════════════════════════ */
+const AX_ORDER = ['t', 'w', 'v'];
+const AX = {
+  t: { n: '말의 빠르기', e: '⏱️', lo: '느긋', hi: '경쾌', d: '생각과 말 사이의 간격' },
+  w: { n: '말의 온도', e: '🌡️', lo: '또렷', hi: '포근', d: '정확함과 다정함 가운데 먼저 들리는 쪽' },
+  v: { n: '소리의 크기', e: '🔊', lo: '잔잔', hi: '시원', d: '소리가 닿는 거리' }
+};
+const Q0 = [
+  { a: 't', il: '🛵', q: '전화로 음식을 주문해요.',
+    o: [['메뉴 하나 말하고 대답을 기다려요', '🐢'], ['적어 둔 대로 천천히 읽어요', '📝'], ['주소까지 이어서 술술 말해요', '🏠'], ['숨 한 번에 주문을 다 끝내요', '⚡']] },
+  { a: 'w', il: '😢', q: '친구가 속상한 일을 털어놓아요.',
+    o: [['무엇부터 풀면 될지 짚어 줘요', '🧭'], ['무슨 일인지 차근차근 물어봐요', '🔎'], ['「많이 속상했겠다」 하고 말해요', '🤝'], ['목소리부터 낮추고 같이 한숨 쉬어요', '🧸']] },
+  { a: 'v', il: '🍽️', q: '시끄러운 식당에서 직원을 불러요.',
+    o: [['눈이 마주칠 때까지 기다려요', '👀'], ['손을 들고 작게 불러요', '✋'], ['「여기요!」 한 번에 들리게 불러요', '🔔'], ['옆 식탁도 돌아볼 만큼 크게 불러요', '📢']] },
+
+  { a: 't', il: '🎬', q: '어제 본 영화가 어땠냐고 물어요.',
+    o: [['장면을 떠올리며 뜸을 들여요', '☁️'], ['처음부터 차례대로 풀어 가요', '🧵'], ['재미있는 데부터 말하고 되돌아가요', '⏪'], ['말이 생각을 앞질러 자꾸 건너뛰어요', '🦘']] },
+  { a: 'w', il: '📞', q: '전화를 끊을 때 마지막 말은?',
+    o: [['「네, 알겠습니다」', '✅'], ['「그럼 그때 만나요」', '📅'], ['「조심히 들어가요~」', '🚕'], ['「밥 잘 챙겨 먹고, 푹 쉬고, 또…」', '🍚']] },
+  { a: 'v', il: '😂', q: '웃음이 터지면 어떤 소리가 나나요?',
+    o: [['소리 없이 어깨만 들썩여요', '🤭'], ['입을 가리고 킥킥 웃어요', '🙊'], ['소리 내어 하하 웃어요', '😄'], ['옆방에서도 나인 줄 알아요', '💥']] },
+
+  { a: 't', il: '🗺️', q: '모르는 사람이 길을 물어요.',
+    o: [['지도를 같이 보며 한 걸음씩 짚어 줘요', '👣'], ['「먼저, 그다음은」 하고 끊어 말해요', '🔢'], ['손짓을 섞어 쭉 설명해요', '👉'], ['「쭉 가서 왼쪽이요!」 하고 바로 답해요', '🏃']] },
+  { a: 'w', il: '🙅', q: '들어주기 힘든 부탁을 받았어요.',
+    o: [['「그건 어려워요」 하고 짧게 말해요', '✂️'], ['이유를 하나 붙여 분명히 말해요', '📌'], ['미안하다는 말부터 꺼내요', '🙏'], ['말끝을 흐리며 다른 방법을 찾아 줘요', '🍃']] },
+  { a: 'v', il: '🎤', q: '노래방에서 첫 곡을 불러요.',
+    o: [['가사를 읊조리듯 불러요', '🌾'], ['반주에 살짝 묻힐 만큼만 불러요', '🎧'], ['후렴은 시원하게 불러요', '🌊'], ['마이크가 없어도 될 만큼 불러요', '🔊']] },
+
+  { a: 't', il: '🙋', q: '회의나 모임에서 갑자기 의견을 물어 왔어요.',
+    o: [['잠깐 조용히 있다가 입을 열어요', '🧘'], ['「음…」 하고 첫 말을 골라요', '🤔'], ['말하면서 생각을 정리해요', '💭'], ['질문이 끝나기 전에 답이 나와요', '🚀']] },
+  { a: 'w', il: '🐶', q: '강아지나 고양이에게 말을 걸어요.',
+    o: [['사람에게 하듯 똑같이 말해요', '😐'], ['이름만 또박또박 불러요', '📛'], ['말끝이 살짝 올라가요', '🎵'], ['나도 모르게 혀 짧은 소리가 나요', '🍼']] },
+  { a: 'v', il: '🚇', q: '조용한 지하철에서 전화가 왔어요.',
+    o: [['안 받고 문자로 답해요', '💬'], ['입을 가리고 속삭여요', '🤫'], ['평소보다 조금 작게 받아요', '🔉'], ['작게 말해도 다 들린다고 해요', '📡']] },
+
+  { a: 't', il: '📼', q: '녹음된 내 말을 들으면 어떤 생각이 드나요?',
+    o: [['생각보다 훨씬 느리네', '🐌'], ['말 사이에 쉬는 데가 많네', '⏸️'], ['생각보다 조금 빠르네', '🚲'], ['너무 빨라서 나도 놓치겠네', '🌪️']] },
+  { a: 'w', il: '👂', q: '내 말투를 두고 자주 듣는 말은?',
+    o: [['「발음이 정확하다」', '🎯'], ['「말이 깔끔하다」', '🧼'], ['「듣기 편하다」', '🛋️'], ['「듣다 보면 잠이 온다」', '😴']] },
+  { a: 'v', il: '👋', q: '길 건너편에 아는 사람이 보여요.',
+    o: [['가까워지면 그때 인사해요', '🚶'], ['손만 크게 흔들어요', '🙌'], ['이름을 한 번 불러요', '🎈'], ['이름을 길게 외치며 뛰어가요', '📣']] }
+];
+/* 보기 놓는 차례 — 축마다 다섯 문항이 서로 다른 차례를 쓴다(점수와 자리가 짝지어지지 않게) */
+const MIX = [[2, 0, 3, 1], [0, 3, 1, 2], [3, 1, 2, 0], [1, 2, 0, 3], [1, 3, 0, 2], [3, 2, 1, 0], [0, 1, 2, 3], [2, 0, 3, 1]];
+/* 화면용 문항 — 보기 [글, 그림, 점수] */
+const QS = Q0.map((q, i) => ({ a: q.a, il: q.il, q: q.q, o: MIX[i % 8].map(k => [q.o[k][0], q.o[k][1], k]) }));
+const N_Q = QS.length, MAXA = 15;
+
+/* 여덟 유형 — 번호 = (경쾌 4) + (또렷 2) + (시원 1)
+   n 이름, h 방송 시각, l 한 줄, w 설명, g 매력, b 어울리는 자리, u 더 잘 들리게, s 대본, r 읽는 법 */
+const TY = [
+  { n: '심야 라디오 목소리', s1: '심야 라디오', h: '새벽 2시', e: '🌙', c: '#5b4bb5', l: '낮은 불빛처럼 곁에 머무는 목소리',
+    w: '서두르지 않고, 크지 않고, 다정해요. 큰일도 이 목소리로 들으면 조금 작아져요. 상대는 답을 듣기 전에 이미 마음이 놓여요.',
+    g: ['속 깊은 이야기를 꺼내게 만들어요', '말 사이의 쉼이 배려로 들려요', '화를 낼 때도 상처 주는 소리가 나지 않아요'],
+    b: ['고민 상담', '잠들기 전 통화', '일대일 대화'],
+    u: ['첫마디만 평소보다 한 칸 크게 시작해요', '중요한 말은 문장 맨 앞에 놓아요', '말끝을 삼키지 말고 「~요」까지 소리 내요'],
+    s: '오늘 하루도 참 길었지요. 불은 조금 낮추고, 어깨에 힘을 빼고, 여기서 잠깐 쉬어 가세요.', r: '한 구절마다 숨을 한 번 쉬고, 바로 옆 사람에게 말하듯 읽어요.' },
+  { n: '모닥불 이야기꾼 목소리', s1: '모닥불 이야기꾼', h: '밤 9시', e: '🔥', c: '#b4431a', l: '사람을 둘러앉게 만드는 넉넉한 목소리',
+    w: '느긋한데 멀리까지 닿고, 울림에 온기가 있어요. 별것 아닌 이야기도 이 목소리를 거치면 옛날이야기처럼 들려요.',
+    g: ['여럿이 있어도 모두에게 말하는 느낌을 줘요', '어색한 자리를 천천히 녹여요', '믿고 맡기고 싶은 든든함이 있어요'],
+    b: ['모임 진행', '긴 이야기 들려주기', '응원과 격려'],
+    u: ['이야기 끝을 먼저 정해 두고 시작해요', '질문을 하나 던져 상대가 말할 틈을 줘요', '좁은 곳에서는 소리를 절반만 써요'],
+    s: '자, 다들 이쪽으로 가까이 앉아 봐요. 아주 오래전, 눈이 무릎까지 쌓인 밤에 있었던 일이에요.', r: '「자」 뒤에 한 박자 쉬고, 끝으로 갈수록 소리를 넓게 펴요.' },
+  { n: '책 낭독 목소리', s1: '책 낭독', h: '밤 11시', e: '📖', c: '#2f6b57', l: '한 글자도 흘리지 않는 고요한 목소리',
+    w: '조용하고 천천히, 그런데 발음은 또렷해요. 목소리를 높이지 않아도 사람들이 말을 멈추고 귀를 기울여요.',
+    g: ['어려운 내용도 차분하게 풀어 줘요', '감정에 휩쓸리지 않아 믿음이 가요', '짧게 말해도 뜻이 정확히 남아요'],
+    b: ['설명과 안내', '녹음과 낭독', '조용한 회의'],
+    u: ['반가울 때는 말끝을 살짝 올려요', '맞장구 한마디를 먼저 건네고 설명해요', '강조할 낱말 하나만 골라 조금 크게 말해요'],
+    s: '창가에 놓인 의자는 비어 있었다. 누군가 방금 일어난 듯, 방석에는 아직 온기가 남아 있었다.', r: '쉼표에서 짧게, 마침표에서 길게 쉬어요. 끝 글자까지 또박또박 읽어요.' },
+  { n: '다큐 해설 목소리', s1: '다큐 해설', h: '저녁 7시', e: '🎬', c: '#1f5f8b', l: '한마디로 공기를 바꾸는 묵직한 목소리',
+    w: '느리고 분명하고 힘이 있어요. 평범한 문장도 중요한 발표처럼 들려서, 말을 꺼내면 자연스럽게 시선이 모여요.',
+    g: ['결정이 필요한 순간에 무게를 실어 줘요', '흔들림이 없어 급한 상황에서 믿음직해요', '짧은 문장에도 힘이 있어요'],
+    b: ['발표와 보고', '사회와 내레이션', '급할 때 지휘'],
+    u: ['농담 앞에서는 표정부터 풀어요', '지시처럼 들리지 않게 「~할까요?」로 바꿔요', '가까운 사이에는 한 칸 작게 말해요'],
+    s: '해가 지면 사막은 다른 얼굴을 드러냅니다. 가장 작은 발자국이, 가장 먼 길을 떠날 시간입니다.', r: '낱말 사이를 넉넉히 띄우고, 문장 끝을 아래로 내려요.' },
+  { n: '티타임 수다 목소리', s1: '티타임 수다', h: '오후 4시', e: '☕', c: '#a33a6b', l: '옆자리에서 소곤소곤 이어지는 목소리',
+    w: '빠르고 다정한데 크지 않아요. 둘이 이야기하면 시간이 사라지고, 헤어질 때쯤 꼭 「아 맞다」 하고 다시 시작해요.',
+    g: ['맞장구가 빨라서 말하는 사람이 신나요', '작은 일도 재미있게 전해요', '비밀 이야기가 가장 잘 어울려요'],
+    b: ['친구와 통화', '소규모 모임', '첫 만남 분위기 풀기'],
+    u: ['중요한 말 앞에서는 한 박자 멈춰요', '시끄러운 곳에서는 짧게 끊어 말해요', '「있잖아」는 이야기 하나에 한 번만 써요'],
+    s: '있잖아, 어제 그 빵집 다시 갔는데 말이야, 우리가 찾던 게 딱 하나 남아 있는 거 있지?', r: '앞으로 살짝 기울인 느낌으로, 쉬지 말고 가볍게 이어 읽어요.' },
+  { n: '아침 방송 목소리', s1: '아침 방송', h: '아침 8시', e: '☀️', c: '#a15c00', l: '커튼을 활짝 여는 것 같은 목소리',
+    w: '빠르고 크고 따뜻해요. 들어오는 순간 방 안이 밝아지고, 인사 한마디로 하루가 시작되는 느낌을 줘요.',
+    g: ['처음 만난 사람도 금방 웃게 해요', '칭찬이 진심으로 크게 들려요', '처진 분위기를 가장 빨리 끌어올려요'],
+    b: ['행사 진행', '손님맞이', '응원'],
+    u: ['상대가 지쳐 보이면 소리를 두 칸 낮춰요', '한 문장 말하고 한 번 들어요', '밤에는 조금 천천히 말해요'],
+    s: '안녕하세요, 좋은 아침입니다! 오늘은 하늘이 정말 맑아요. 기지개 한 번 켜고 같이 시작해 볼까요?', r: '입꼬리를 올린 채로, 첫 글자에 힘을 주고 밝게 읽어요.' },
+  { n: '정오 뉴스 목소리', s1: '정오 뉴스', h: '낮 12시', e: '📰', c: '#3b5b7a', l: '필요한 말만 딱 전하는 목소리',
+    w: '빠르고 정확한데 요란하지 않아요. 세 문장이면 상황이 정리돼서, 바쁜 사람일수록 이 목소리를 좋아해요.',
+    g: ['핵심부터 말해서 오해가 적어요', '급한 일을 전할 때 가장 믿음직해요', '감정과 사실을 나누어 말해요'],
+    b: ['업무 전화', '요약과 보고', '일정 정리'],
+    u: ['용건 앞에 안부 한 줄을 붙여요', '상대가 받아 적을 틈을 한 번 줘요', '위로할 때는 해결책을 잠깐 미뤄요'],
+    s: '정오 소식입니다. 오후부터 비가 내리겠습니다. 퇴근길에는 작은 우산을 꼭 챙기시기 바랍니다.', r: '문장은 빠르게, 문장 사이는 확실히 끊어요. 숫자와 때를 또렷하게 읽어요.' },
+  { n: '생중계 캐스터 목소리', s1: '생중계 캐스터', h: '저녁 6시', e: '📣', c: '#b0243c', l: '듣는 사람 심장까지 뛰게 하는 목소리',
+    w: '빠르고 분명하고 시원해요. 평범한 하루도 결승전처럼 전하는 힘이 있어서, 내 이야기는 늘 다음이 궁금해져요.',
+    g: ['멀리 있어도 한 번에 알아들어요', '순간을 놓치지 않고 말로 옮겨요', '망설이는 사람의 등을 밀어 줘요'],
+    b: ['발표와 토론', '운동 경기 응원', '단체 안내'],
+    u: ['말이 겹치면 한 번 양보해요', '결론 뒤에는 3초 쉬어요', '조용한 상대 앞에서는 소리를 한 칸 낮춰요'],
+    s: '자, 이제 마지막 한 바퀴! 앞서갑니다, 앞서갑니다! 결승선이 바로 눈앞입니다!', r: '뒤로 갈수록 빠르고 크게. 마지막 낱말에서 힘을 터뜨려요.' }
+];
+/* 둘이 나란히 — 같은 쪽인 축의 수(0~3) */
+const DUET = [
+  ['📻', '정반대 방송', '세 가지가 모두 반대예요. 같은 말도 다르게 들리니, 서로의 말투를 번역해 주면 가장 재미있는 짝이 돼요.'],
+  ['🎧', '서로 다른 채널', '하나는 통하고 둘은 달라요. 급한 이야기를 할 때는 먼저 상대의 빠르기에 맞춰 보세요.'],
+  ['🎶', '듣기 좋은 화음', '둘은 닮고 하나만 달라요. 편하면서도 지루하지 않은, 오래 통화해도 좋은 사이예요.'],
+  ['🎼', '같은 주파수', '세 가지가 모두 같아요. 말이 잘 통하는 만큼 둘 다 놓치는 것도 비슷하니 가끔 되물어 주세요.']
+];
+const DTIP = {
+  t: '한쪽은 천천히, 한쪽은 빨리 말해요. 빠른 쪽이 문장 끝에서 한 박자만 쉬면 대화가 맞물려요.',
+  w: '한쪽은 정확하게, 한쪽은 다정하게 말해요. 부탁은 또렷하게, 위로는 포근하게 나눠 맡아 보세요.',
+  v: '한쪽은 잔잔하게, 한쪽은 시원하게 말해요. 가까이 앉으면 큰 쪽이 저절로 소리를 낮춰요.'
+};
+
+/* ════════════════════════════════════════════════════════════
+   테스트 진행 · 채점 · 결과 화면
+   ════════════════════════════════════════════════════════════ */
+const S = { i: 0, ans: [], res: null, busy: false, friend: null, sc: 0 };
+
+/* ── 채점 ── 축 셋의 점수(0~15). 8점 이상이면 높은 쪽(경쾌·포근·시원) */
+function tally(ans) {
+  const v = [0, 0, 0];
+  ans.forEach((a, i) => { v[AX_ORDER.indexOf(QS[i].a)] += QS[i].o[a][2]; });
+  return v;
+}
+function makeRes(v) {
+  const k = (v[0] > 7 ? 4 : 0) + (v[1] > 7 ? 0 : 2) + (v[2] > 7 ? 1 : 0), T = TY[k];
+  const ax = AX_ORDER.map((a, i) => { const p = Math.round(v[i] / MAXA * 100), up = v[i] > 7; return { a, s: v[i], up, side: up ? AX[a].hi : AX[a].lo, sp: up ? p : 100 - p, p }; });
+  const top = ax.reduce((m, x) => x.sp > m.sp ? x : m), weak = ax.reduce((m, x) => x.sp < m.sp ? x : m);
+  return { v: v.slice(), k, T, ax, top, weak, near: weak.sp < 60 ? weak : null };
+}
+/* 가장 아슬아슬한 축 하나만 반대로 넘기면 나오는 이웃 유형 */
+function nextOf(r) { const b = { t: 4, w: 2, v: 1 }[r.weak.a]; return TY[r.k ^ b]; }
+const validV = v => Array.isArray(v) && v.length === 3 && v.every(x => Number.isInteger(x) && x >= 0 && x <= MAXA);
+
+/* ── 시작 카드 ── */
+function initStart() {
+  $('startBtn').addEventListener('click', startTest);
+  $('micBtn').addEventListener('click', () => openMic());
+  $('startArt').innerHTML = radioArt(0);
+  showLast();
+}
+function showLast() {
+  const h = hist(), box = $('lastBox');
+  if (!h.length) { box.classList.add('hide'); return; }
+  const r = h[h.length - 1], res = makeRes(r.v);
+  box.innerHTML = '지난번(' + fmtD(r.t) + ') 결과는 ' + res.T.e + ' <b>' + res.T.n + '</b>. <button type="button" id="lastSee">지난 결과 보기</button>';
+  box.classList.remove('hide');
+  $('lastSee').addEventListener('click', () => showResult(res, { date: r.t, saved: true }));
+}
+
+/* ── 문항 ── */
+function startTest() {
+  S.i = 0; micStop(); S.ans = new Array(N_Q); S.res = null;
+  showOnly('q'); renderQ(); window.scrollTo(0, 0);
+}
+const optHTML = (o, v, cur) => '<button class="opt' + (cur === v ? ' on' : '') + '" type="button" role="radio" aria-checked="' + (cur === v) + '" data-v="' + v + '">' +
+  '<span class="em" aria-hidden="true">' + o[1] + '</span><span class="ot">' + esc(o[0]) + '</span><span class="k" aria-hidden="true">' + (v + 1) + '</span></button>';
+function renderQ() {
+  const cur = S.ans[S.i], Q = QS[S.i], A = AX[Q.a];
+  $('qNum').textContent = (S.i + 1) + ' / ' + N_Q;
+  $('qBar').style.width = (S.i / N_Q * 100) + '%';
+  $('qArea').textContent = A.e + ' ' + A.n;
+  $('qText').textContent = Q.q;
+  const box = $('qIll');
+  box.className = 'qill a-' + Q.a;
+  box.innerHTML = '<span class="m">' + Q.il + '</span><span class="b">' + A.e + '</span>';
+  box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+  $('opts').innerHTML = Q.o.map((o, v) => optHTML(o, v, cur)).join('');
+  $('qBack').style.visibility = S.i === 0 ? 'hidden' : 'visible';
+}
+function answer(v) {
+  v = +v;
+  if (S.busy || !(v >= 0 && v < 4)) return;
+  S.ans[S.i] = v;
+  $('opts').querySelectorAll('.opt').forEach(b => { const on = +b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  S.busy = true;
+  /* 고른 칸이 잠깐 보이게 한 뒤 넘긴다 */
+  setTimeout(() => {
+    S.busy = false;
+    if ($('qCard').classList.contains('hide')) return;
+    if (S.i < N_Q - 1) { S.i++; renderQ(); keepQ('qCard'); }
+    else finish();
+  }, window.__fast ? 0 : 220);
+}
+/* 휴대폰에서 문항 카드가 화면 위로 밀려 있으면 다시 맞춘다 */
+function keepQ(id) {
+  const r = $(id).getBoundingClientRect();
+  if (r.top < 0 || r.top > window.innerHeight * 0.4) $(id).scrollIntoView({ block: 'start' });
+}
+function initQ() {
+  $('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) answer(b.dataset.v); });
+  $('qBack').addEventListener('click', () => { if (S.i > 0 && !S.busy) { S.i--; renderQ(); } });
+  $('qQuit').addEventListener('click', () => { if (S.busy) return; if (S.ans.some(v => v !== undefined) && !confirm('지금까지 고른 답이 지워집니다. 처음으로 갈까요?')) return; showOnly('start'); });
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if ($('qCard').classList.contains('hide')) return;
+    if (/^[1-4]$/.test(e.key)) { e.preventDefault(); answer(+e.key - 1); }
+    else if (e.key === 'Backspace' && S.i > 0 && !S.busy) { e.preventDefault(); S.i--; renderQ(); }
+  });
+}
+function finish() {
+  const miss = Array.from(S.ans).findIndex(v => v === undefined);
+  if (miss >= 0) { S.i = miss; showOnly('q'); renderQ(); return; }
+  const t = ymd(new Date()), v = tally(S.ans), prev = hist().pop() || null;
+  addHist({ t, v });
+  showResult(makeRes(v), { date: t, prev });
+}
+
+/* ── 결과 ── */
+function fmtD(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? (+m[1]) + '. ' + (+m[2]) + '. ' + (+m[3]) + '.' : ''; }
+function heroHTML(res, who) {
+  return '<div class="art">' + radioArt(res.k) + '<span class="wx">' + res.T.h + '</span></div>' +
+    '<div class="htx"><small>' + esc(who) + '</small><b class="ln">' + res.T.e + ' ' + res.T.n + '</b><p class="ll">' + esc(res.T.l) + '</p></div>' +
+    '<p class="ax3">' + res.ax.map(x => '<span>' + x.side + ' <b>' + x.sp + '%</b></span>').join('') + '</p>';
+}
+function sliderHTML(x) {
+  const A = AX[x.a];
+  return '<div class="sld"><div class="st"><span><i aria-hidden="true">' + A.e + '</i>' + A.n + '</span><b>' + x.side + ' ' + x.sp + '%</b></div>' +
+    '<div class="sb" role="img" aria-label="' + A.n + ' ' + x.side + ' ' + x.sp + '%"><i data-p="' + x.p + '"></i></div><div class="se"><span' + (x.up ? '' : ' class="on"') + '>' + A.lo + '</span><span' + (x.up ? ' class="on"' : '') + '>' + A.hi + '</span></div></div>';
+}
+function pairHTML(me, you, whoYou) {
+  const same = me.ax.filter((x, i) => x.up === you.ax[i].up).length, P = DUET[same], one = (r, w, c) => '<div class="vp ' + c + '"><small>' + esc(w) + '</small><div class="vb">' + radioArt(r.k, true) + '</div><b class="vn">' + r.T.n + '</b></div>';
+  return '<div class="vs">' + one(me, '나', 'me') + '<div class="vx">' + P[0] + '</div>' + one(you, whoYou, '') +
+    '<p class="vl"><b>' + P[1] + '</b><br>' + esc(P[2]) + '</p></div>' +
+    '<ul class="chk">' + me.ax.map((x, i) => { const y = you.ax[i], A = AX[x.a]; return '<li>' + A.e + ' <b>' + A.n + '</b> · 나 ' + x.side + ' ' + x.sp + '%, ' + esc(whoYou) + ' ' + y.side + ' ' + y.sp + '%' + (x.up === y.up ? '' : '<br>' + DTIP[x.a]) + '</li>'; }).join('') + '</ul>';
+}
+const lis = a => a.map(t => '<li>' + esc(t) + '</li>').join('');
+function showResult(res, opt) {
+  opt = opt || {};
+  S.res = res; S.resDate = opt.date || ymd(new Date());
+  showOnly('res');
+  const c = $('resCard'), T = res.T;
+  c.style.setProperty('--agc', T.c);
+  $('rDate').textContent = fmtD(S.resDate);
+  $('rHero').innerHTML = heroHTML(res, '내 목소리 유형은');
+  $('rDesc').textContent = T.w;
+  $('rBars').innerHTML = res.ax.map(sliderHTML).join('');
+  const N = nextOf(res);
+  $('rNear').innerHTML = res.near ? '「' + AX[res.near.a].n + '」는 ' + res.near.sp + '%로 거의 가운데예요. 상황에 따라 ' + N.e + ' <b>' + N.n + '</b>도 자주 나올 거예요.'
+    : '가장 뚜렷한 특징은 <b>' + res.top.side + ' ' + res.top.sp + '%</b>예요. 가끔 다르게 들린다면 ' + N.e + ' ' + N.n + ' 쪽으로 움직인 거예요.';
+  $('rGood').innerHTML = lis(T.g);
+  $('rJob').innerHTML = T.b.map(t => '<span>' + esc(t) + '</span>').join('');
+  $('rTips').innerHTML = lis(T.u);
+  $('rScript').textContent = T.s; $('rRead').textContent = T.r;
+  const m = MIC.last;
+  $('rMic').innerHTML = m ? '<p class="ctxn">🎙️ 마이크로 잰 값 (' + fmtD(m.t) + ') · 높이 <b>' + m.hz + 'Hz</b> · 1초에 <b>' + m.sps.toFixed(1) + '글자</b> · ' + INTO(m.st)[1] + '</p>' : '';
+  $('goMic').textContent = m ? '🎙️ 다시 재 보기' : '🎙️ 이 대본으로 실제 목소리 재기';
+  const pr = $('rPair');
+  $('rPairH').classList.toggle('hide', !S.friend); pr.classList.toggle('hide', !S.friend);
+  if (S.friend) pr.innerHTML = pairHTML(res, S.friend, '상대');
+  const cmp = $('rCmp'), p = opt.prev;
+  if (p && !opt.saved) {
+    const P = makeRes(p.v);
+    cmp.innerHTML = '지난번(' + fmtD(p.t) + ')에는 ' + P.T.e + ' ' + P.T.n + (P.k === res.k ? '. 이번에도 같은 유형이에요.' : ', 오늘은 ' + T.e + ' <b>' + T.n + '</b>예요.');
+    cmp.classList.remove('hide');
+  } else cmp.classList.add('hide');
+  /* 단추는 다음 틀에서 밀어야 움직임이 보인다 */
+  c.querySelectorAll('.sb i').forEach(i => { i.style.left = '50%'; });
+  requestAnimationFrame(() => requestAnimationFrame(() => { c.querySelectorAll('.sb i').forEach(i => { i.style.left = i.dataset.p + '%'; }); }));
+  renderHist();
+  window.scrollTo(0, 0);
+  AD.sync();
+}
+
+/* ── 공유 ── 링크에는 문항별 답이 아니라 축 점수(0~15 → 0~f) 세 글자만 싣는다
+   메신저가 뒤에 붙이는 ?fbclid=·마침표가 있어도 열리게 끝은 $ 대신 (?![0-9a-z]) */
+function resultHash(res) { return '#r=' + res.v.map(x => x.toString(16)).join(''); }
+function parseHash(h) {
+  const m = /^#r=([0-9a-f]{3})(?![0-9a-z])/.exec(h || '');
+  return m ? makeRes(m[1].split('').map(x => parseInt(x, 16))) : null;
+}
+function resultText(res) {
+  return '📻 목소리 유형 테스트 결과\n' + res.T.e + ' ' + res.T.n + ' (' + res.T.h + ')\n' + res.T.l + '\n' +
+    res.ax.map(x => AX[x.a].e + ' ' + x.side + ' ' + x.sp + '%').join(' · ') + '\n너는 몇 시 방송이야? 👉 ' + baseUrl() + resultHash(res);
+}
+function initShare() {
+  $('copyLink').addEventListener('click', () => { if (S.res) copyText(baseUrl() + resultHash(S.res), '결과 링크를 복사했어요. 받은 사람이 테스트를 마치면 두 목소리가 나란히 보여요.'); });
+  $('copyText').addEventListener('click', () => { if (S.res) copyText(resultText(S.res), '결과 글을 복사했어요.'); });
+  $('saveImg').addEventListener('click', saveImage);
+  $('again').addEventListener('click', () => { showOnly('start'); window.scrollTo(0, 0); });
+  $('retry').addEventListener('click', startTest);
+  $('goMic').addEventListener('click', () => openMic(S.res ? S.res.k : 0));
+  $('doneX').addEventListener('click', () => DONE.hide());
+  $('fGo').addEventListener('click', () => { history.pushState(null, '', baseUrl()); startTest(); });
+}
+/* 상대가 보낸 결과 — 내가 테스트를 마치면 둘을 나란히 보여 준다 */
+function showFriend(res) {
+  S.friend = res;
+  showOnly('friend');
+  $('friendCard').style.setProperty('--agc', res.T.c);
+  $('fBody').innerHTML = heroHTML(res, '이 사람의 목소리 유형은') + '<p class="lsum">' + esc(res.T.w) + '</p><h3>이 목소리의 매력</h3><ul class="chk">' + lis(res.T.g) + '</ul>';
+}
+
+/* ── 지난 결과(이 기기에만) ── */
+function hist() {
+  const h = store('hist');
+  return Array.isArray(h) ? h.filter(r => r && validV(r.v) && fmtD(r.t)) : [];
+}
+function addHist(r) { const h = hist(); h.push(r); store('hist', h.slice(-30)); }
+function renderHist() {
+  const h = hist(), body = $('histBody');
+  $('histClear').classList.toggle('hide', !h.length);
+  if (!h.length) { body.innerHTML = '<p class="muted small" style="margin:0">테스트를 마치면 날짜와 유형이 이 기기에만 남아요.</p>'; return; }
+  body.innerHTML = '<ul class="hist">' + h.slice(-6).reverse().map(r => {
+    const x = makeRes(r.v);
+    return '<li><span class="hd">' + fmtD(r.t).replace(/^\d{4}\. /, '') + '</span><span class="he" aria-hidden="true">' + x.T.e + '</span><span>' + x.T.n + '</span></li>';
+  }).join('') + '</ul><p class="muted small" style="margin:8px 0 0">최근 6번까지 보여 줍니다. 기록은 이 기기에만 있어요.</p>';
+}
+function initHist() {
+  $('histClear').addEventListener('click', () => {
+    if (!confirm('이 기기에 남은 지난 결과와 잰 값을 모두 지울까요?')) return;
+    store('hist', []); store('mic', null); MIC.last = null; renderHist(); showLast(); $('rMic').innerHTML = ''; toast('지난 결과를 지웠어요.');
+  });
+  renderHist();
+}
+/* 옆 칸·유형 도감 */
+function initSide() {
+  $('sideAr').innerHTML = AX_ORDER.map(k => '<li><i aria-hidden="true">' + AX[k].e + '</i><span><b>' + AX[k].n + '</b><small>' + AX[k].lo + ' ↔ ' + AX[k].hi + ' · ' + AX[k].d + '</small></span></li>').join('');
+  $('dogam').innerHTML = TY.map((T, k) => '<div class="dg" style="--sc:' + T.c + '">' + radioArt(k, true) + '<b>' + T.e + ' ' + T.s1 + '</b><small>' + T.h + ' · ' + (k & 4 ? '경쾌' : '느긋') + '·' + (k & 2 ? '또렷' : '포근') + '·' + (k & 1 ? '시원' : '잔잔') + '</small><p>' + esc(T.l) + '</p></div>').join('');
+}
+
+/* 화면 고르기 */
+function showOnly(which) {
+  [['friendCard', 'friend'], ['startCard', 'start'], ['qCard', 'q'], ['resCard', 'res'], ['micCard', 'mic']].forEach(x => $(x[0]).classList.toggle('hide', which !== x[1]));
+  $('scCard').classList.toggle('hide', which === 'q' || which === 'mic');   /* 문항을 풀거나 재는 동안에는 눈이 흩어지지 않게 */
+  if (which !== 'mic') micStop();
+  if (which !== 'res') DONE.hide();
+  if (which === 'start') showLast();
+  AD.sync();
+}
+
+/* ════════════════════════════════════════════════════════════
+   결과 그림 (1080×1350 PNG) — 세로 4:5
+   글꼴은 기기 글꼴로 그린다. 그림 안에 주소는 넣지 않는다.
+   ════════════════════════════════════════════════════════════ */
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const EMOJI = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+function rr(g, x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function fitText(g, t, x, y, weight, fs, maxW) {
+  do { g.font = weight + ' ' + fs + 'px ' + FONT + ',' + EMOJI; fs--; } while (g.measureText(t).width > maxW && fs > 16);
+  g.fillText(t, x, y);
+}
+/* 낱말 단위 줄바꿈 */
+function wrapText(g, t, x, y, maxW, lh) {
+  let line = '';
+  t.split(' ').forEach(w => {
+    const n = line ? line + ' ' + w : w;
+    if (g.measureText(n).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = n;
+  });
+  if (line) { g.fillText(line, x, y); y += lh; }
+  return y;
+}
+async function drawResult(res, date) {
+  const W = 1080, H = 1350, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), T = res.T, m = MIC.last;
+  const F = (w, s) => w + ' ' + s + 'px ' + FONT + ',' + EMOJI;
+  g.fillStyle = '#ffe6c7'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#ffffff'; rr(g, 46, 46, W - 92, H - 92, 40); g.fill();
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.fillStyle = '#b4430d'; g.font = F('900', 34); g.fillText('📻 목소리 유형 테스트', 96, 124);
+  g.fillStyle = '#6d5c4d'; g.font = F('700', 27); g.textAlign = 'right'; g.fillText(fmtD(date), W - 96, 124);
+  const im = await svgImage(radioArt(res.k, true));
+  if (im) { g.save(); rr(g, 86, 154, W - 172, 500, 30); g.clip(); g.drawImage(im, 86, 112, W - 172, (W - 172) * 200 / 320); g.restore(); }
+  g.fillStyle = 'rgba(255,255,255,.92)'; rr(g, 110, 178, 190, 54, 27); g.fill();
+  g.fillStyle = '#3a2418'; g.font = F('900', 28); g.textAlign = 'center'; g.fillText(T.h, 205, 215);
+  g.fillStyle = T.c; fitText(g, T.e + ' ' + T.n, W / 2, 742, '900', 70, W - 200);
+  g.fillStyle = '#3a2418'; fitText(g, T.l, W / 2, 800, '800', 33, W - 200);
+  res.ax.forEach((x, i) => {
+    const y = 868 + i * 92, A = AX[x.a], L = 250, R = W - 250;
+    g.font = F('800', 27); g.fillStyle = '#6d5c4d'; g.textAlign = 'center'; g.fillText(A.e + ' ' + A.n, W / 2, y);
+    g.fillStyle = '#f1e4d5'; rr(g, L, y + 22, R - L, 20, 10); g.fill();
+    g.fillStyle = '#d9c7ae'; g.fillRect(W / 2 - 1.5, y + 16, 3, 32);
+    g.fillStyle = T.c; g.beginPath(); g.arc(L + (R - L) * x.p / 100, y + 32, 21, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(L + (R - L) * x.p / 100, y + 32, 9, 0, 7); g.fill();
+    g.font = F(x.up ? '600' : '900', 30); g.fillStyle = x.up ? '#6d5c4d' : T.c; g.textAlign = 'right'; g.fillText(A.lo + (x.up ? '' : ' ' + x.sp + '%'), L - 28, y + 43);
+    g.font = F(x.up ? '900' : '600', 30); g.fillStyle = x.up ? T.c : '#6d5c4d'; g.textAlign = 'left'; g.fillText(A.hi + (x.up ? ' ' + x.sp + '%' : ''), R + 28, y + 43);
+  });
+  g.fillStyle = '#fff4e4'; rr(g, 96, 1140, W - 192, 76, 22); g.fill();
+  g.textAlign = 'center'; g.fillStyle = '#3a2418';
+  fitText(g, m ? '🎙️ 실제로 재 보니 ' + m.hz + 'Hz · 1초에 ' + m.sps.toFixed(1) + '글자' : '💛 ' + T.g[0], W / 2, 1189, '800', 31, W - 240);
+  g.fillStyle = '#6d5c4d'; g.font = F('600', 23); g.fillText('재미로 보는 테스트예요. 음성 검사나 진단이 아닙니다.', W / 2, 1268);
+  return cv;
+}
+async function saveImage() {
+  if (!S.res) return;
+  try {
+    const cv = await drawResult(S.res, S.resDate);
+    const blob = await canvasBlob(cv, 'image/png');
+    const name = 'voice_type_test_' + S.resDate.replace(/-/g, '') + '.png';
+    window.__lastFile = { name, size: blob.size };
+    download(blob, name);
+    DONE.show('결과 그림(' + name + ')을 저장했어요.', [
+      '휴대폰은 <b>다운로드</b> 또는 <b>파일</b> 앱에서 찾을 수 있어요. 사진첩에 넣으려면 그림을 열어 「이미지 저장」을 누르세요.',
+      '친구에게는 그림과 함께 <b>결과 링크</b>를 보내 보세요. 받은 사람이 테스트를 마치면 두 목소리가 나란히 보여요.'
+    ]);
+  } catch (e) {
+    toast('그림을 만들지 못했어요. 결과 글 복사를 써 주세요.', 4200);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   라디오 그림(SVG) — 유형마다 하늘(방송 시각)과 라디오 색, 소리 물결이 바뀐다
+   k 유형 번호 · still 이면 움직임 없음
+   ════════════════════════════════════════════════════════════ */
+const SKY = [['#1e1b4b', '#4c3f91'], ['#3b1d3a', '#a8502c'], ['#12332c', '#3c7a65'], ['#1d3557', '#e07a5f'], ['#fbd3e0', '#fff1dc'], ['#8fd3ff', '#fff3c4'], ['#a9d6f5', '#eef7ff'], ['#f0567a', '#ffc46b']];
+function radioArt(k, still) {
+  const T = TY[k], id = 'vr' + (radioArt.n = (radioArt.n || 0) + 1), S0 = SKY[k], fast = k >= 4, loud = k % 2 === 1, soft = !(k & 2);
+  const cl = (n, s) => still ? '' : ' class="' + n + '"' + (s ? ' style="' + s + '"' : '');
+  let bg = '';
+  if (k <= 3) {
+    for (let i = 0; i < 16; i++) bg += '<circle' + cl('vst', 'animation-delay:-' + (i * .37 % 3).toFixed(2) + 's') + ' cx="' + (12 + i * 83 % 300) + '" cy="' + (8 + i * 37 % 78) + '" r="' + (1 + i % 3 * .6) + '" fill="#fff" opacity=".8"/>';
+    if (k !== 3) bg += '<path d="M282 20a21 21 0 1 0 14 34 17 17 0 0 1-14-34z" fill="#ffe08a"/>';
+    else bg += '<circle cx="284" cy="54" r="21" fill="#ffd9a0" opacity=".9"/>';
+  } else {
+    bg += '<circle cx="' + [0, 0, 0, 0, 262, 96, 160, 266][k] + '" cy="' + [0, 0, 0, 0, 44, 48, 22, 58][k] + '" r="22" fill="' + (k === 7 ? '#fff0b8' : '#ffc53d') + '"/>';
+    const cloud = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="#fff" opacity=".92"><ellipse cx="0" cy="8" rx="34" ry="12"/><circle cx="-12" cy="0" r="13"/><circle cx="8" cy="-5" r="16"/></g>';
+    bg += '<g' + cl('vcl') + '>' + cloud(k === 5 ? 266 : 54, 40, .8) + cloud(k === 5 ? 214 : 276, 88, .55) + '</g>';
+  }
+  /* 소리 물결 — 시원할수록 높고, 경쾌할수록 촘촘하고, 포근하면 끝이 둥글다 */
+  let wv = '';
+  const gap = fast ? 9 : 14, amp = loud ? 34 : 17, n = Math.floor(66 / gap);
+  [-1, 1].forEach(d => {
+    for (let i = 0; i < n; i++) {
+      const x = 160 + d * (88 + i * gap), h = amp * (1 - i / n * .72) * (i % 2 ? 1 : .62);
+      wv += '<rect' + cl('vwv', 'animation-delay:-' + (i * .17).toFixed(2) + 's;animation-duration:' + (fast ? .7 : 1.5) + 's') + ' x="' + (x - 2.5) + '" y="' + (122 - h) + '" width="5" height="' + (2 * h).toFixed(1) + '" rx="' + (soft ? 2.5 : .5) + '" fill="' + (k <= 3 ? '#ffe9c2' : T.c) + '"/>';
+    }
+  });
+  const eye = soft && !fast ? '<path d="M136 117q6 6 12 0M172 117q6 6 12 0" fill="none" stroke="#3a2418" stroke-width="3.4" stroke-linecap="round"/>'
+    : '<circle cx="142" cy="117" r="4.6" fill="#3a2418"/><circle cx="178" cy="117" r="4.6" fill="#3a2418"/><circle cx="143.6" cy="115.4" r="1.5" fill="#fff"/><circle cx="179.6" cy="115.4" r="1.5" fill="#fff"/>';
+  const mouth = loud ? '<path d="M150 126h20q0 14-10 14t-10-14z" fill="#a8323a"/><path d="M154 135q6-4 12 0-2 5-6 5t-6-5z" fill="#ff9d9d"/>'
+    : soft ? '<path d="M153 128q7 7 14 0" fill="none" stroke="#3a2418" stroke-width="3.2" stroke-linecap="round"/>' : '<path d="M153 130h14" stroke="#3a2418" stroke-width="3.2" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + S0[0] + '"/><stop offset="1" stop-color="' + S0[1] + '"/></linearGradient></defs>' +
+    '<rect width="320" height="200" fill="url(#' + id + ')"/>' + bg + '<ellipse cx="160" cy="180" rx="86" ry="8" fill="#000" opacity=".18"/>' + wv +
+    '<g' + cl(fast ? 'vbf' : 'vbs') + '><path d="M198 74l28-44" stroke="#d9c7ae" stroke-width="4" stroke-linecap="round"/><circle cx="227" cy="28" r="5.5" fill="' + (k <= 3 ? '#ffd05c' : T.c) + '"/>' +
+    '<path d="M116 76q0-20 20-20h48q20 0 20 20" fill="none" stroke="#7a5136" stroke-width="7"/>' +
+    '<rect x="122" y="170" width="16" height="10" rx="4" fill="#5b3a24"/><rect x="182" y="170" width="16" height="10" rx="4" fill="#5b3a24"/>' +
+    '<rect x="88" y="72" width="144" height="102" rx="22" fill="' + T.c + '" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>' +
+    '<rect x="100" y="83" width="120" height="14" rx="7" fill="#fff6e0"/><path d="M108 90h104" stroke="#c9a77a" stroke-width="2" stroke-dasharray="2 6"/><rect x="' + (108 + [6, 74, 90, 62, 46, 22, 34, 56][k]) + '" y="83" width="4" height="14" rx="2" fill="#e11d48"/>' +
+    '<rect x="112" y="102" width="96" height="46" rx="20" fill="#ffe9cf"/>' + eye + mouth + '<ellipse cx="130" cy="128" rx="6" ry="3.6" fill="#ff9d8a" opacity=".7"/><ellipse cx="190" cy="128" rx="6" ry="3.6" fill="#ff9d8a" opacity=".7"/>' +
+    '<circle cx="112" cy="159" r="8" fill="#fff6e0"/><path d="M112 159l4-5" stroke="#7a5136" stroke-width="2.4" stroke-linecap="round"/><circle cx="208" cy="159" r="8" fill="#fff6e0"/><path d="M208 159l-5-3" stroke="#7a5136" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M132 156h56M132 162h56" stroke="#fff" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 6"/></g></svg>';
+}
+/* SVG 글을 그림으로 — 결과 그림(캔버스)에 얹을 때 쓴다 */
+function svgImage(svg) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => res(im); im.onerror = () => res(null);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   실제 목소리 재기 — 음높이(Hz) · 억양 폭 · 말 빠르기
+     · 소리는 이 화면에서 숫자로만 바꾸고 녹음하지도 보내지도 않는다
+     · 음높이: YIN(누적 평균 정규화 차이) → 구간 가운뎃값, 반 옥타브 넘게 튄 값은 버린다
+     · 말 빠르기: 대본 글자 수 ÷ 첫 소리부터 마지막 소리까지의 시간
+     · 소리의 크기는 마이크마다 달라 재지 않는다
+   ════════════════════════════════════════════════════════════ */
+const F_MIN = 65, F_MAX = 420;
+/* 한 조각(Float32Array)의 음높이. 목소리가 아니면 0 */
+function pitchOf(buf, sr) {
+  /* 두 표본씩 묶어 계산을 넷으로 나눈다 — 420Hz 까지는 24kHz 로 충분하다 */
+  let x = buf, r = sr;
+  while (r > 30000) { const y = new Float32Array(x.length >> 1); for (let i = 0; i < y.length; i++) y[i] = (x[2 * i] + x[2 * i + 1]) / 2; x = y; r /= 2; }
+  const T1 = Math.ceil(r / F_MIN), T0 = Math.floor(r / F_MAX), W = x.length - T1 - 1;
+  if (W < T1 * .8) return 0;
+  const d = new Float32Array(T1 + 1); let run = 0; d[0] = 1;
+  for (let t = 1; t <= T1; t++) {
+    let s = 0; for (let i = 0; i < W; i++) { const q = x[i] - x[i + t]; s += q * q; }
+    run += s; d[t] = run > 0 ? s * t / run : 1;
+  }
+  for (let t = T0; t < T1; t++) {
+    if (d[t] < .16) {
+      while (t + 1 < T1 && d[t + 1] < d[t]) t++;
+      const a = d[t - 1], b = d[t], c = d[t + 1], k = a + c - 2 * b;
+      return r / (t + (k > 0 ? clamp((a - c) / (2 * k), -1, 1) : 0));
+    }
+  }
+  return 0;
+}
+const rmsOf = b => { let s = 0; for (let i = 0; i < b.length; i++) s += b[i] * b[i]; return Math.sqrt(s / b.length); };
+const quant = (a, q) => { const s = a.slice().sort((x, y) => x - y), p = (s.length - 1) * q, i = Math.floor(p); return s[i] + ((s[i + 1] === undefined ? s[i] : s[i + 1]) - s[i]) * (p - i); };
+const semi = (a, b) => 12 * Math.log2(a / b);
+const hangul = s => (s.match(/[가-힣]/g) || []).length;
+/* frames: [{t 초, f Hz(0=없음), r 크기}] → 결과. 목소리가 0.8초보다 짧으면 null */
+function micStats(frames, letters) {
+  const v = frames.filter(x => x.f > 0);
+  if (v.length < 2) return null;
+  const step = frames.length > 1 ? (frames[frames.length - 1].t - frames[0].t) / (frames.length - 1) : .04;
+  if (v.length * step < .8) return null;
+  const m0 = quant(v.map(x => x.f), .5), ok = v.filter(x => Math.abs(semi(x.f, m0)) <= 9).map(x => x.f), hz = quant(ok, .5);
+  const sec = v[v.length - 1].t - v[0].t + step;
+  return { hz: Math.round(hz), lo: Math.round(quant(ok, .1)), hi: Math.round(quant(ok, .9)), st: Math.round(semi(quant(ok, .9), quant(ok, .1)) * 10) / 10,
+    sec: Math.round(sec * 10) / 10, sps: letters && sec > .5 ? Math.round(letters / sec * 10) / 10 : 0 };
+}
+const NOTE = ['도', '도#', '레', '레#', '미', '파', '파#', '솔', '솔#', '라', '라#', '시'];
+function noteOf(hz) { const n = Math.round(69 + 12 * Math.log2(hz / 440)); return (Math.floor(n / 12) - 1) + '옥타브 ' + NOTE[n % 12]; }
+/* 말 빠르기와 억양 — 이 도구가 정한 눈금 */
+const SPS = s => s < 4 ? ['🐢', '느긋한 편', '한 글자 한 글자가 들려요'] : s < 5.6 ? ['🚶', '알맞은 편', '듣는 사람이 따라오기 좋은 빠르기예요'] : ['🏃', '빠른 편', '쉼표에서 한 박자만 쉬면 더 잘 들려요'];
+const INTO = s => s < 4 ? ['📏', '차분한 억양', '높낮이가 적어 안정감이 있어요'] : s < 8 ? ['〰️', '자연스러운 억양', '알맞게 오르내려요'] : ['🎢', '노래하는 억양', '높낮이가 커서 생기 있게 들려요'];
+
+const MIC = { on: false, k: 0, frames: [], ctx: null, stream: null, timer: 0, last: null };
+function setScript(k) {
+  MIC.k = k; const T = TY[k];
+  $('micScript').textContent = T.s; $('micHow').innerHTML = '<b>' + T.e + ' ' + T.s1 + '처럼</b> ' + esc(T.r);
+}
+function openMic(k) {
+  setScript(k === undefined ? (S.res ? S.res.k : 0) : k);
+  showOnly('mic'); micView('ready'); window.scrollTo(0, 0);
+}
+function micView(v) {
+  ['ready', 'live', 'done', 'fail'].forEach(x => $('mic_' + x).classList.toggle('hide', x !== v));
+  $('micRead').classList.toggle('hide', v === 'done' || v === 'fail');
+}
+function micStop() {
+  clearInterval(MIC.timer); MIC.on = false;
+  if (MIC.stream) MIC.stream.getTracks().forEach(t => t.stop());
+  if (MIC.ctx) { try { MIC.ctx.close(); } catch (e) { /* 이미 닫힘 */ } }
+  MIC.stream = MIC.ctx = null;
+}
+function micFail(kind) {
+  const inFrame = window.top !== window.self;
+  $('micErr').innerHTML = {
+    none: '이 브라우저에서는 마이크를 쓸 수 없어요. 크롬·사파리·엣지에서 열어 주세요.',
+    deny: '마이크 사용이 허용되지 않았어요. 주소창 왼쪽의 자물쇠(설정) 단추에서 마이크를 <b>허용</b>으로 바꾼 뒤 다시 눌러 주세요.',
+    miss: '연결된 마이크를 찾지 못했어요. 이어폰 마이크나 휴대폰으로 해 보세요.',
+    short: '목소리가 짧거나 작아서 재지 못했어요. 한 뼘쯤 가까이에서 문장을 끝까지 읽어 주세요.'
+  }[kind] + (inFrame && kind !== 'short' ? '<br>글 안에 들어 있는 화면에서는 마이크가 막힐 수 있어요. 새 창에서 열면 돼요.' : '');
+  $('micNew').classList.toggle('hide', !(inFrame && kind !== 'short'));
+  micView('fail');
+}
+async function micStart() {
+  if (MIC.on) return;
+  const md = navigator.mediaDevices, AC = window.AudioContext || window.webkitAudioContext;
+  if (!md || !md.getUserMedia || !AC) { micFail('none'); return; }
+  MIC.on = true; $('micGo').disabled = true;
+  let stream;
+  try {
+    /* 자동 음량·잡음 제거는 음높이 가장자리를 깎아 꺼 달라고 부탁한다 */
+    stream = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) {
+    MIC.on = false; $('micGo').disabled = false;
+    micFail(e && /NotFound|NotReadable|Overconstrained/.test(e.name) ? 'miss' : 'deny'); return;
+  }
+  $('micGo').disabled = false;
+  if ($('micCard').classList.contains('hide')) { stream.getTracks().forEach(t => t.stop()); MIC.on = false; return; }
+  MIC.stream = stream;
+  const ctx = MIC.ctx = new AC();
+  if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) { /* 아래에서 짧음으로 끝난다 */ } }
+  const an = ctx.createAnalyser(); an.fftSize = ctx.sampleRate > 50000 ? 4096 : 2048; ctx.createMediaStreamSource(stream).connect(an);
+  const buf = new Float32Array(an.fftSize), t0 = performance.now();
+  MIC.frames = []; MIC.floor = 1; micView('live'); drawLive();
+  MIC.timer = setInterval(() => {
+    an.getFloatTimeDomainData(buf);
+    micFeed(buf, ctx.sampleRate, (performance.now() - t0) / 1000);
+  }, 40);
+}
+/* 조각 하나를 넣는다 — 다 읽은 뒤 1.6초 조용하면 스스로 끝낸다(20초 한도) */
+function micFeed(buf, sr, t) {
+  const r = rmsOf(buf), f = r > .006 ? pitchOf(buf, sr) : 0;
+  MIC.frames.push({ t, f, r });
+  drawLive();
+  const v = MIC.frames.filter(x => x.f), last = v.length ? v[v.length - 1].t : 0;
+  if (t > 20 || (v.length > 30 && t - last > 1.6) || (!v.length && t > 8)) micEnd();
+}
+function micEnd() {
+  if (!MIC.on) return;
+  micStop();
+  const m = micStats(MIC.frames, hangul(TY[MIC.k].s));
+  if (!m) { micFail('short'); return; }
+  m.k = MIC.k; m.t = ymd(new Date());
+  MIC.last = m; store('mic', m);
+  $('micRes').innerHTML = micHTML(m, MIC.frames);
+  $('micToRes').textContent = S.res ? '내 유형 결과로 돌아가기' : '15문항으로 유형도 보기';
+  micView('done');
+}
+/* 음높이 눈금 70~350Hz — 귀에 들리는 간격(로그)으로 */
+const HX = hz => clamp((Math.log2(hz) - Math.log2(70)) / (Math.log2(350) - Math.log2(70)) * 100, 0, 100);
+function drawLive() {
+  const c = $('micWave'), g = c.getContext('2d'), W = c.width, H = c.height, fr = MIC.frames.slice(-150);
+  g.clearRect(0, 0, W, H);
+  fr.forEach((x, i) => {
+    const px = W - (fr.length - i) * (W / 150), h = Math.min(H * .46, x.r * H * 3);
+    g.fillStyle = x.f ? '#f0a13a' : 'rgba(150,130,110,.45)'; g.fillRect(px, H / 2 - h, W / 150 - 1.6, Math.max(2, h * 2));
+  });
+  const v = fr.filter(x => x.f), n = v.length ? v[v.length - 1] : null, now = fr.length ? fr[fr.length - 1].t : 0;
+  $('micHz').textContent = n ? Math.round(n.f) + ' Hz' : '듣고 있어요';
+  $('micSec').textContent = now.toFixed(1) + '초';
+}
+function scaleHTML(m) {
+  const z = (a, b, n, c, y) => '<i class="z" style="left:' + HX(a) + '%;width:' + (HX(b) - HX(a)) + '%;background:' + c + ';top:' + y + 'px"><b>' + n + '</b></i>';
+  return '<div class="hzs" role="img" aria-label="음높이 눈금 70에서 350헤르츠, 내 목소리 ' + m.hz + '헤르츠">' + z(85, 180, '남성 85~180', '#2f6b9a', 0) + z(165, 255, '여성 165~255', '#a33a6b', 24) +
+    '<span class="rng" style="left:' + HX(m.lo) + '%;width:' + Math.max(1.5, HX(m.hi) - HX(m.lo)) + '%"></span><span class="me" style="left:' + HX(m.hz) + '%"></span>' +
+    [80, 120, 180, 250, 340].map(h => '<small style="left:' + HX(h) + '%">' + h + '</small>').join('') + '</div><p class="hzn">색 띠는 성인이 말할 때 대체로 모이는 범위 · 주황 띠는 내가 오르내린 폭</p>';
+}
+function micHTML(m) {
+  const a = SPS(m.sps), b = INTO(m.st);
+  return '<div class="htx"><small>내 목소리의 평소 높이</small><b class="ln">' + m.hz + ' Hz</b><p class="ll">피아노로 치면 ' + noteOf(m.hz) + ' 근처</p></div>' + scaleHTML(m) +
+    '<div class="mst"><div><i>' + a[0] + '</i><b>1초에 ' + m.sps.toFixed(1) + '글자</b><span>' + a[1] + '</span><small>' + a[2] + '</small></div>' +
+    '<div><i>' + b[0] + '</i><b>' + m.lo + '~' + m.hi + ' Hz</b><span>' + b[1] + '</span><small>' + b[2] + '</small></div></div>' + micVs(m);
+}
+/* 문항에서 고른 빠르기와 실제로 읽은 빠르기를 견준다 */
+function micVs(m) {
+  if (!S.res) return '';
+  const said = S.res.ax[0].s > 7 ? '경쾌' : '느긋', real = m.sps < 4 ? '느긋' : m.sps < 5.6 ? '중간' : '경쾌';
+  const t = real === '중간' ? '대본을 읽을 때는 한가운데였어요. 평소 대화와 읽기는 빠르기가 다를 수 있어요.' :
+    said === real ? '생각한 나와 실제 목소리가 잘 맞아요.' : '생각한 나와 실제로 읽은 빠르기가 달라요. 다른 대본으로 한 번 더 재 보세요.';
+  return '<p class="ctxn">문항으로 본 나는 <b>' + said + '한 쪽</b>, 마이크로 잰 나는 <b>' + (real === '중간' ? '알맞은 편' : real + '한 쪽') + '</b>. ' + t + '</p>';
+}
+function initMic() {
+  $('micGo').addEventListener('click', micStart);
+  $('micDone').addEventListener('click', micEnd);
+  $('micAgain').addEventListener('click', () => micView('ready'));
+  $('micRetry').addEventListener('click', () => micView('ready'));
+  $('micNew').addEventListener('click', () => window.open(baseUrl() + '#mic', '_blank', 'noopener'));
+  $('micNext').addEventListener('click', () => setScript((MIC.k + 1) % 8));
+  $('micToRes').addEventListener('click', () => { if (S.res) showResult(S.res, { date: S.resDate, saved: true }); else startTest(); });
+  $('micCopy').addEventListener('click', () => { const m = MIC.last; if (m) copyText('📻 내 목소리 재 보기\n높이 ' + m.hz + 'Hz (' + noteOf(m.hz) + ' 근처)\n빠르기 1초에 ' + m.sps.toFixed(1) + '글자 · ' + INTO(m.st)[1] + '\n재 보기 👉 ' + baseUrl() + '#mic', '잰 값을 복사했어요.'); });
+  $('micQuit').addEventListener('click', () => { showOnly('start'); window.scrollTo(0, 0); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && MIC.on && MIC.stream) micEnd(); });
+  const m = store('mic');
+  if (m && m.hz > 60 && m.hz < 430 && typeof m.sps === 'number' && typeof m.st === 'number' && m.lo && m.hi) MIC.last = m;
+}
+/* ── 목소리 대본 여덟 ── */
+function renderSc(k) {
+  S.sc = k; const T = TY[k];
+  $('scPick').querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); });
+  $('scOut').innerHTML = '<div class="trr"><small>' + T.h + ' · ' + T.n + '</small><p id="scTxt">' + esc(T.s) + '</p></div><div class="trr c"><small>이렇게 읽어요</small><p>' + esc(T.r) + '</p></div>';
+}
+function initSc() {
+  $('scPick').innerHTML = TY.map((t, i) => '<button type="button" data-i="' + i + '"><i aria-hidden="true">' + t.e + '</i>' + t.s1 + '</button>').join('');
+  $('scPick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) renderSc(+b.dataset.i); });
+  $('scMic').addEventListener('click', () => openMic(S.sc));
+  $('scCopy').addEventListener('click', () => copyText(TY[S.sc].s, '대본을 복사했어요.'));
+  renderSc(0);
+}
+
+/* ════════════════════════════════════════════════════════════
+   인앱 브라우저 (네이버·카카오톡 앱 안에서 열었을 때)
+
+   앱 안 화면은 OS 가 주는 WebView 인데 내려받기 기능이 없다. blob: 주소를 넘기면
+   아무 일도 일어나지 않고 끝난다(카카오 공식 안내: a[download] 는 안드로이드만,
+   iOS 는 data: 주소 방식). 서버가 없는 도구라 응답 헤더로 내려줄 수도 없다.
+     ① 저장은 blob: 대신 data: 주소로 시도한다
+     ② 시작하기 전에 창을 띄워 브라우저를 옮기게 한다 — 다 쓰고 나서 옮기면
+        내용을 다시 써야 한다(내용은 그 탭에만 보관)
+     ③ 아이폰은 사파리를 강제로 열 수 없어 주소 복사 + 메뉴 안내로 간다
+   ════════════════════════════════════════════════════════════ */
+const UA = navigator.userAgent || '';
+const IA = {
+  naver: /NAVER\(inapp/i.test(UA),
+  kakao: /KAKAOTALK/i.test(UA),
+  line: /\bLine\//i.test(UA),
+  ios: /iPhone|iPad|iPod/i.test(UA),
+  android: /Android/i.test(UA)
+};
+IA.on = IA.naver || IA.kakao || IA.line ||
+  /Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytimeApp|band\/|KAKAOSTORY/i.test(UA) ||
+  (IA.android && /;\s*wv\)/i.test(UA));   /* 안드로이드 WebView 표시 */
+
+/* 다른 브라우저로 넘기기. 앱마다 길이 달라 순서대로 고른다 */
+function externalUrl() {
+  const url = location.href;
+  if (IA.kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  if (IA.line) return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1';
+  /* 안드로이드는 크롬을 직접 연다. 크롬이 없으면 fallback 주소로 되돌아온다 */
+  if (IA.android) return 'intent://' + url.replace(/^https?:\/\//i, '') +
+    '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  return '';          /* 아이폰은 사파리를 강제로 열 수 없다 */
+}
+function copyAddr(guide) {
+  const url = location.href;
+  const done = () => toast(guide ? '주소를 복사했습니다. 사파리를 열고 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.' : '주소를 복사했습니다.', 5200);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, () => fallbackCopy(url, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(url, done);
+}
+function fallbackCopy(text, done) {
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+  try { document.execCommand('copy'); done(); } catch (e) { toast('주소를 길게 눌러 복사해 주세요.', 4200); }
+  t.remove();
+}
+/* 앱 안에서는 blob: 이 통하지 않아 data: 주소로 바꿔 넘긴다.
+   data: 는 문자열이라 너무 크면 앱이 통째로 거부한다 — 상한을 둔다 */
+function downloadInApp(blob, name) {
+  const how = () => '위쪽 「' + $('iaGo').textContent + '」를 눌러 주세요.';
+  if (blob.size > 10 * 1024 * 1024) { toast('앱 안에서는 10MB가 넘는 파일을 저장할 수 없습니다. ' + how(), 5600); return; }
+  const go = href => {
+    const a = document.createElement('a');
+    a.href = href; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  const fr = new FileReader();
+  fr.onload = () => { try { go(fr.result); } catch (e) { /* 안내로 넘어간다 */ } };
+  fr.onerror = () => toast('앱 안에서는 저장이 막혀 있습니다. ' + how(), 5200);
+  fr.readAsDataURL(blob);
+}
+/* 앱 안에서 열렸으면 작성을 막고 창을 띄운다.
+   띠만 띄워 두면 다 채운 뒤에야 저장이 안 되는 걸 알게 되는데,
+   입력은 그 탭에만 있어서 브라우저를 옮기는 순간 처음부터 다시 써야 한다 */
+function initInApp() {
+  if (!IA.on) return;
+  const app = IA.naver ? '네이버 앱' : IA.kakao ? '카카오톡' : IA.line ? '라인' : '앱';
+  const copyOnly = IA.ios && !IA.kakao && !IA.line;   /* 아이폰은 사파리를 강제로 열 수 없다 */
+  /* 카카오·라인은 앱의 자체 통로(kakaotalk:// · openExternalBrowser)로 기본 브라우저가 열린다.
+     크롬을 콕 집어 여는 것은 안드로이드 intent:// 뿐이라 단추 문구와 순서를 나눈다 */
+  const chromeIntent = IA.android && !IA.kakao && !IA.line;
+
+  document.body.classList.add('inapp');
+  $('iaMsg').textContent = app + ' 안에서는 결과 그림 저장이 안 될 수 있어요.';
+  $('doneInapp').classList.remove('hide');
+
+  $('iaDesc').innerHTML = '<b>' + app + '</b> 안에서 열렸습니다. 테스트와 결과 링크 복사는 그대로 되지만, ' +
+    '<b>결과 그림 저장이 되지 않을 수 있고</b> 지난 결과 기록도 이 앱 안에만 남습니다.';
+  const steps = copyOnly
+    ? ['아래 <b>주소 복사</b>를 누르세요.',
+       '오른쪽 아래 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르거나, <b>사파리</b> 주소창에 붙여 넣으세요.']
+    : chromeIntent
+      ? ['아래 <b>크롬에서 열기</b>를 누르세요.',
+         '크롬이 없으면 오른쪽 위 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.']
+      : ['아래 <b>다른 브라우저로 열기</b>를 누르세요.',
+         '열리지 않으면 ' + (IA.ios ? '화면의' : '오른쪽 위') + ' <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.'];
+  $('iaSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+  const label = copyOnly ? '주소 복사' : chromeIntent ? '크롬에서 열기' : '다른 브라우저로 열기';
+  $('iaGo').textContent = label;
+  $('iaGo2').textContent = label;
+  $('doneGo').textContent = label;
+  $('iaSub').textContent = copyOnly
+    ? '사파리에 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.'
+    : '테스트와 결과 링크 복사는 그대로 돼요. 그림을 저장하려면 브라우저를 옮겨 주세요.';
+
+  /* 윗머리 띠를 ✕ 로 닫았으면 새로 고쳐도 띠는 다시 띄우지 않는다 */
+  let hidden = false;
+  try { hidden = sessionStorage.getItem('voice_type_test.iahide') === '1'; } catch (e) { /* 무시 */ }
+  if (hidden) document.body.classList.remove('inapp');
+  /* 테스트는 앱 안에서도 된다 — 막는 창은 띄우지 않고, 그림 저장은 data: 주소로 돌려 받는다(downloadInApp) */
+}
+/* 창이 떠 있는 동안에는 뒤쪽 입력칸을 아예 만지지 못하게 한다 */
+function lockInApp(on) {
+  document.body.classList.toggle('ia-lock', on);
+  const w = document.querySelector('.wrap');
+  if (on) w.setAttribute('inert', ''); else w.removeAttribute('inert');
+  if (!on) $('iaModal').blur();
+}
+/* 아이폰에서 주소를 복사했으면 창 안에서 바로 알려 준다 — 토스트는 창 위에 잠깐 떴다 사라진다 */
+function iaCopied() {
+  $('iaDesc').innerHTML = '주소를 <b>복사했습니다.</b> 이제 <b>사파리</b>를 열고 주소창에 붙여 넣으세요.';
+  $('iaSteps').innerHTML = '<li>홈 화면에서 <b>사파리</b>를 엽니다.</li>' +
+    '<li>주소창을 길게 눌러 <b>붙여넣기</b> 하세요.</li>' +
+    '<li>또는 이 화면 오른쪽 아래 <b>메뉴</b> → 「다른 브라우저로 열기」.</li>';
+}
+
+/* ════════════════════════════════════════════════════════════
+   광고 (카카오 애드핏) — 자리는 여기 한 곳에서만 만든다
+   · 한 화면 3곳 (애드핏 운영정책: 한 페이지 4개 초과 게재 금지 · 본문 320×100 은 두지 않는다)
+     모바일 ① 맨 위 320×50 ② 저장 완료 카드 300×250 ③ 하단 오버형 320×50
+     PC     ① 맨 위 320×50 ② 옆 칸 맨 위(지난 결과 위) 320×50 ③ 저장 완료 카드 300×250
+   · ins 는 자리마다 미리 만들어 두고 ba.min.js 는 맨 끝에 한 번만 부른다 —
+     애드핏 로더는 자기가 뜰 때 있는 ins 만 읽어서, 뒤늦게 넣은 ins 는 빈 채로 남는다
+   · 시작·문항·결과 카드가 화면에 있는 동안, 앱 안 안내 창을 띄운 동안에는 오버형을 내려 둔다
+     (핵심 행동 중 광고 노출 금지 · 단추 옆 오클릭 방지)
+   · 저장 완료 광고는 창으로 덮지 않고 본문에 카드로 펼친다(「콘텐츠를 덮거나 가리는 영역에 광고 배치 금지」)
+   · 앱 안에서 막는 창이 떠 있으면 오버형을 올리지 않는다
+   ※ 단위 ID 는 애드핏에서 크기별로 따로 발급받아 아래 units 에만 적으면 된다.
+     DAN-XXXX… 로 남아 있는 자리는 점선 자리표시자만 그리고 요청은 보내지 않는다.
+     같은 ID 를 한 화면에 함께 뜨는 두 자리에 쓰면 두 번 노출되어 정책 위반이다. */
+const AD = {
+  /* 애드핏 배너 크기는 160×600 · 250×250 · 300×250 · 320×100 · 320×50 · 728×90 뿐인데,
+     이 도구는 그중 휴대폰에서도 들어가는 320×50 · 300×250 만 쓴다 */
+  units: {
+    /* 2026-12-17 NK2 가 단위 200개 한도에 차서, 사용자 결정으로 NK2 의 공통 단위(top·side_pc·done·anchor)를 여러 도구가 함께 쓴다 */
+    top:     { id: 'DAN-iqriIsImjUgXfTNf', w: 320, h: 50 },   /* 맨 위 · 모바일과 PC 크기가 같아 하나로 겸한다 */
+    side_pc: { id: 'DAN-bw9wMeKLR8jGkCwO', w: 320, h: 50 },   /* PC 옆 칸 맨 위(지난 결과 위) */
+    done:    { id: 'DAN-q3Y01x2Nm2smtG9V', w: 300, h: 250 },  /* 저장 완료 카드 */
+    anchor:  { id: 'DAN-rleDBrRRmQsRIal5', w: 320, h: 50 }    /* 모바일 하단 오버형 */
+  },
+
+  iframeOk: true,   /* iframe 안에서도 띄운다(다른 도구들과 같게). 끄려면 false */
+  popup: true,      /* 저장 완료 카드 */
+  overlay: true,    /* 하단 오버형 */
+  init() {
+    if (this.started) return;
+    this.started = true;
+    this.off = window.top !== window.self && !this.iframeOk;
+    this.pc = window.matchMedia('(min-width:980px)').matches;
+    if (this.off) { document.body.classList.add('no-ad'); return; }  /* 빈 자리가 남지 않게 접는다 */
+    this.put($('ad-top'), 'top');
+    if (this.pc) this.put($('ad-side'), 'side_pc');
+    /* 숨어 있는 자리(하단 오버형·저장 완료 카드)는 화면에 나온 다음에 부른다 —
+       안 보이는 동안 부르면 보는 사람 없이 노출만 잡히고, 애드핏도 「노출수를 인위적으로 늘리는 수단」을 금지한다 */
+    this.load();
+  },
+  /* 자리에 ins 를 만들어 둔다. 단위 ID 를 아직 안 넣었으면 점선 자리만 그리고 요청은 보내지 않는다.
+     높이는 min-height 로 — 내려온 광고가 적어 놓은 높이보다 길어도 잘리지 않게 */
+  put(box, key, preload) {
+    const u = this.units[key];
+    if (!box || !u || box.dataset.ad) return;
+    if (document.querySelectorAll('ins.kakao_ad_area').length >= 4) return;
+    box.dataset.ad = key;
+    box.style.width = u.w + 'px';
+    if (/XXXX/.test(u.id)) { box.style.height = u.h + 'px'; box.innerHTML = '<div class="ad-ph">광고 ' + u.w + ' × ' + u.h + '</div>'; return; }
+    box.style.minHeight = u.h + 'px';
+    /* 광고가 안 내려오면 빈 칸이 남는다 — 공식 콜백으로 접는다. 단위가 여럿이면 이름이 서로 달라야 한다 */
+    const fail = 'adNone_' + key;
+    window[fail] = () => {
+      box.classList.add('ad-none');
+      if (key === 'anchor') { this.closed = true; this.sync(); }
+      if (key === 'done') { const w = $('doneAd'); if (w) w.classList.add('ad-none'); }
+    };
+    const ins = document.createElement('ins');
+    ins.className = 'kakao_ad_area'; ins.style.display = 'none';
+    ins.setAttribute('data-ad-unit', u.id);
+    ins.setAttribute('data-ad-width', String(u.w));
+    ins.setAttribute('data-ad-height', String(u.h));
+    ins.setAttribute('data-ad-onfail', fail);
+    /* preload 를 켜면 애드핏이 「보이는 자리인가」 검사를 건너뛰고 0.7초마다 도는
+       preload 차례에 그려 넣는다 — 방금 펼친 자리를 바로 채우려고 쓴다 */
+    if (preload) ins.setAttribute('data-ad-preload', 'Y');
+    box.appendChild(ins);
+    this.need = true;
+  },
+  /* 숨어 있던 자리를 화면에 내놓은 뒤에 부른다. 기다리지 않게 render 도 한 번 찔러 준다 */
+  show(box, key) {
+    if (this.off || !this.started || !box || box.dataset.ad) return;
+    this.put(box, key, true);
+    this.load();
+    try {
+      const ins = box.querySelector('ins');
+      if (ins && window.adfit && typeof window.adfit.render === 'function') window.adfit.render(ins);
+    } catch (e) { /* 안 되면 0.7초 뒤 preload 차례가 채운다 */ }
+  },
+  load() {
+    if (!this.need || this.loaded) return;
+    this.loaded = true;
+    const s = document.createElement('script');
+    s.type = 'text/javascript'; s.async = true;
+    s.src = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
+    document.body.appendChild(s);
+  },
+  onScreen(el) {
+    if (!el || el.classList.contains('hide')) return false;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  },
+  /* 하단 오버형 — 아래쪽 안내 글(유형 도감·계산법·자주 묻는 질문)을 읽는 구간에서만 올라온다.
+     시작·문항·결과·완료 카드 가운데 하나라도 화면에 보이면 내린다. 앱 안 안내 창이 떠 있어도 내린다 */
+  sync() {
+    if (this.off || this.pc || !this.overlay || !this.started) return;
+    const modal = document.body.classList.contains('ia-lock');
+    const ae = document.activeElement;
+    const typing = !!(ae && ae.closest && ae.closest('#main') &&
+      (/^(SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.tagName === 'INPUT' && !/^(checkbox|radio|button|file|range|color)$/.test(ae.type))));
+    const working = WORK_CARDS.some(id => this.onScreen($(id)));
+    const show = !this.closed && !modal && !typing && !working && window.scrollY > 320;
+    const was = document.body.classList.contains('anch');
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    $('anchor').classList.toggle('on', show);
+    document.body.classList.toggle('anch', show);
+    /* 이미 맨 아래였으면 늘어난 여백만큼 다시 내려 마지막 줄이 바에 가리지 않게 */
+    if (show && !was && atBottom) window.scrollTo(0, document.documentElement.scrollHeight);
+    if (show) this.show($('ad-anchor'), 'anchor');
+  },
+  /* 결과 그림을 저장하면 완료 카드를 펼치고 그쪽을 보여 준다 — 창으로 덮지 않는다 */
+  done(msg, steps) {
+    $('doneMsg').textContent = msg;
+    $('doneSteps').innerHTML = (steps || []).map(x => '<li>' + x + '</li>').join('');
+    $('doneCard').classList.remove('hide');
+    if (this.popup && !this.off) this.show($('ad-done'), 'done');
+    clearTimeout(this.goT);
+    this.goT = setTimeout(() => { $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); this.sync(); }, 250);
+  },
+  hideDone() { $('doneCard').classList.add('hide'); this.sync(); }
+};
+/* 오버형을 내려 두는 카드 — 시작·문항·결과·친구 결과·저장 완료. 답을 고르거나 결과를 보는 동안에는 광고를 올리지 않는다 */
+const WORK_CARDS = ['startCard', 'qCard', 'resCard', 'micCard', 'friendCard', 'doneCard', 'scCard'];
+/* 저장 완료 카드 — 화면 코드(j05)는 DONE 으로 부른다 */
+const DONE = { show: (msg, steps) => AD.done(msg, steps), hide: () => AD.hideDone() };
+
+/* ════════════════════════════════════════════════════════════
+   시작 — 주소의 # 뒤를 보고 화면을 고른다
+     #r=5c9           상대가 보낸 결과(축 점수 셋)
+     #mic             실제 목소리 재기부터
+     그 밖                시작 화면
+   ════════════════════════════════════════════════════════════ */
+function goExternal() {
+  const u = externalUrl();
+  if (u) location.href = u; else { copyAddr(true); iaCopied(); }
+}
+function route() {
+  const h = location.hash || '';
+  $('toast').classList.remove('show');
+  if (/^#r=/.test(h)) {
+    const res = parseHash(h);
+    if (res) { showFriend(res); return 'friend'; }
+    showOnly('start');
+    toast('결과 링크가 잘렸거나 바뀌었어요. 테스트를 직접 해 보세요.', 5200);
+    return 'bad';
+  }
+  if (/^#mic(?![a-z])/.test(h)) { openMic(); return 'mic'; }
+  showOnly('start');
+  return 'start';
+}
+function init() {
+  initInApp();
+  initStart();
+  initQ();
+  initMic();
+  initSc();
+  initShare();
+  initSide();
+  initHist();
+  route();
+  window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+
+  $('iaGo').addEventListener('click', goExternal);
+  $('iaGo2').addEventListener('click', goExternal);
+  $('doneGo').addEventListener('click', goExternal);
+  $('iaStay').addEventListener('click', () => lockInApp(false));
+  $('iaX').addEventListener('click', () => { document.body.classList.remove('inapp'); try { sessionStorage.setItem('voice_type_test.iahide', '1'); } catch (e) { /* 무시 */ } });
+
+  const adSync = () => AD.sync();
+  window.addEventListener('scroll', adSync, { passive: true });
+  window.addEventListener('resize', adSync);
+  document.addEventListener('focusin', adSync);
+  document.addEventListener('focusout', () => setTimeout(adSync, 60));
+  $('anchorX').addEventListener('click', () => { AD.closed = true; AD.sync(); });
+  if (IA.on) $('doneInapp').classList.remove('hide');
+  AD.init();
+}
+window.addEventListener('error', e => { (window.__errs = window.__errs || []).push(String(e.message)); });
+init();
+</script>
+</body>
+</html>
